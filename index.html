@@ -12,9 +12,7 @@
     box-sizing:border-box;
     font-family:'Cairo',sans-serif;
 }
-html{
-    scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 body{
     background:#09080e;
     color:white;
@@ -67,9 +65,7 @@ nav a{
     font-size:13px;
     transition:.3s;
 }
-nav a:hover{
-    color:#e99abb;
-}
+nav a:hover{color:#e99abb}
 /* GENERAL */
 section{
     min-height:85vh;
@@ -108,14 +104,8 @@ section{
     animation:appear 1.5s ease;
 }
 @keyframes appear{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
 }
 .hero .mini{
     color:#d9bd82;
@@ -128,9 +118,7 @@ section{
     font-size:clamp(80px,17vw,150px);
     font-weight:400;
 }
-.hero h1 span{
-    color:#e99abb;
-}
+.hero h1 span{color:#e99abb}
 .hero p{
     color:#ccc;
     font-family:'Amiri',serif;
@@ -157,9 +145,7 @@ section{
     box-shadow:0 0 25px #bd679255;
 }
 /* ANNIVERSARY */
-.anniversary{
-    text-align:center;
-}
+.anniversary{text-align:center}
 .anniversary-card{
     margin-top:35px;
     padding:50px 25px;
@@ -230,9 +216,7 @@ section{
     cursor:pointer;
     font-size:15px;
 }
-.music-btn:hover{
-    background:#e99abb;
-}
+.music-btn:hover{background:#e99abb}
 .music-status{
     color:#d9bd82;
     margin-top:15px;
@@ -307,14 +291,15 @@ section{
     cursor:pointer;
     transition:.3s;
 }
-.option:hover{
-    background:#bd6792;
-}
+.option:hover{background:#bd6792}
 .answer{
     display:none;
     color:#e99abb;
     margin-top:20px;
-    line-height:2;
+    line-height:2.4;
+    font-family:'Amiri',serif;
+    font-size:22px;
+    animation:appear .5s ease;
 }
 /* SECRET */
 .secret-btn{
@@ -400,30 +385,14 @@ section{
         gap:20px;
         white-space:nowrap;
     }
-    nav a{
-        font-size:11px;
-    }
-    section{
-        padding:90px 6%;
-    }
-    .counter-box{
-        grid-template-columns:1fr;
-    }
-    .poem{
-        font-size:20px;
-    }
-    .date{
-        font-size:35px;
-    }
-    .anniversary-number{
-        font-size:75px;
-    }
-    .secret{
-        font-size:16px;
-    }
-    .love-message{
-        font-size:26px;
-    }
+    nav a{font-size:11px}
+    section{padding:90px 6%}
+    .counter-box{grid-template-columns:1fr}
+    .poem{font-size:20px}
+    .date{font-size:35px}
+    .anniversary-number{font-size:75px}
+    .secret{font-size:16px}
+    .love-message{font-size:26px}
 }
 </style>
 </head>
@@ -480,20 +449,21 @@ section{
 <section id="music-section">
 <div class="container">
 <div class="tag">02 — OUR SONG</div>
-<h2 class="title">هاي الأغنية إلك 🎵</h2>
+<h2 class="title">أغنيتنا اللي إلها حكاية 🎵</h2>
 <p class="description">
-مش عارف ليش، بس حبيت تكون هاي الأغنية موجودة بالموقع.
-فشغّليها وإنتِ بتكمّلي.
+مش كل أغنية بتكون مجرد لحن وكلمات،
+في أغاني بتصير مرتبطة بأشخاص وذكريات،
+وهاي الأغنية بالذات إلها مكانها وحكايتها بيني وبينكِ.
 </p>
 <div class="music-box">
 <div class="music-icon">🎵</div>
 <h3>تاريخ ميلادي</h3>
-<p>كاظم الساهر</p>
+<p>كاظم الساهر — أغنيتنا ❤️</p>
 <button class="music-btn" onclick="playMusic()" id="musicButton">
-▶ شغّلي الأغنية
+▶ شغّلي أغنيتنا
 </button>
 <div class="music-status" id="musicStatus">
-مستنيين البرنسس تشغّلها 🎧
+إلنا فيها ذكرى غير عن كل الأغاني 🎧
 </div>
 <audio id="music" preload="metadata">
 <source src="كاظم الساهر - تاريخ ميلادي ( ألبوم مع الحب ).mp3" type="audio/mpeg">
@@ -556,18 +526,21 @@ section{
 </div>
 </div>
 </section>
-<!-- السؤال -->
+<!-- السؤال الشعري -->
 <section>
 <div class="container">
-<div class="tag">05 — A LITTLE QUESTION</div>
-<h2 class="title">يلا سؤال سريع 😂</h2>
+<div class="tag">05 — A LITTLE SURPRISE</div>
+<h2 class="title">اختاري إلك بيتين شعر ❤️</h2>
+<p class="description">
+كل اختيار إله كلام حلو، بس اختاري اللي بتحبيه.
+</p>
 <div class="question">
-<h3>شو أحلى إشي فيكي برأيك؟</h3>
+<h3>أي قصيدة بتحبي تكون إلك؟</h3>
 <div class="options">
-<button class="option" onclick="answer(1)">عيوني 👀</button>
-<button class="option" onclick="answer(2)">ضحكتي ❤️</button>
-<button class="option" onclick="answer(3)">شخصيتي ✨</button>
-<button class="option" onclick="answer(4)">كلهم طبعاً 😂</button>
+<button class="option" onclick="answer(1)">العينين 🤎</button>
+<button class="option" onclick="answer(2)">الضحكة ❤️</button>
+<button class="option" onclick="answer(3)">الروح ✨</button>
+<button class="option" onclick="answer(4)">الجمال 🌷</button>
 </div>
 <div class="answer" id="answer"></div>
 </div>
@@ -651,19 +624,19 @@ function playMusic(){
     if(music.paused){
         music.play().then(()=>{
             button.innerHTML="⏸ وقّفي الأغنية";
-            status.innerText="الأغنية شغّالة 🎵";
+            status.innerText="أغنيتنا شغّالة 🎵";
         }).catch(()=>{
             status.innerText="تأكدي إن ملف الأغنية موجود جنب الموقع.";
         });
     }else{
         music.pause();
-        button.innerHTML="▶ شغّلي الأغنية";
+        button.innerHTML="▶ شغّلي أغنيتنا";
         status.innerText="وقفنا الأغنية شوي ❤️";
     }
 }
 document.getElementById("music").addEventListener("ended",()=>{
-    document.getElementById("musicButton").innerHTML="▶ شغّلي الأغنية";
-    document.getElementById("musicStatus").innerText="خلصت الأغنية 🎵";
+    document.getElementById("musicButton").innerHTML="▶ شغّلي أغنيتنا";
+    document.getElementById("musicStatus").innerText="خلصت أغنيتنا 🎵";
 });
 /* العداد */
 const firstDate=new Date("2025-12-31T00:00:00+03:00");
@@ -680,16 +653,16 @@ function updateCounter(){
 }
 updateCounter();
 setInterval(updateCounter,60000);
-/* السؤال */
+/* أبيات الشعر */
 function answer(choice){
     const box=document.getElementById("answer");
-    const messages={
-        1:"كنت عارف إنك رح تختاري العيون 😂❤️",
-        2:"والله ضحكتك لحالها حكاية.",
-        3:"هاي أكثر إشي بميّزك، وما في نقاش.",
-        4:"هههههه الثقة بالنفس عندك مش طبيعية 😂❤️"
+    const poems={
+        1:"عيناكِ مثلُ الليلِ في هدوئهِ 🤎<br>وفيهما من سحرِ الجمالِ حكايةُ<br><br>إن مرَّ طيفُكِ في خيالي لحظةً<br>عادتْ لعيني من عيونكِ روايةُ",
+        2:"يا صاحبةَ الضحكةِ اللي ما إلها مثيل ❤️<br>ضحكتكِ بتخلّي أبسطَ أيامي عيد<br><br>لو كان للفرحِ عنوانٌ أدوّر عليه<br>بلاقيه بضحكتكِ من بعيد",
+        3:"في روحكِ الحلوةِ أشياءٌ ما بتنحكى ✨<br>وفي طيبتكِ معنى الجمالِ الحقيقي<br><br>ما كلُّ حلوٍ يلفتُ القلبَ نظرةً<br>بعضُ القلوبِ جمالُها شيءٌ عميقُ",
+        4:"يا روضةُ، الجمالُ أمامَ حسنكِ حائرُ 🌷<br>والشعرُ مهما قالَ يبقى قاصرُ<br><br>ما بينَ وجهكِ واللطافةِ قصةٌ<br>حتى الكلامُ أمامَ وصفكِ خاسرُ"
     };
-    box.innerText=messages[choice];
+    box.innerHTML=poems[choice];
     box.style.display="block";
 }
 /* الرسالة */
