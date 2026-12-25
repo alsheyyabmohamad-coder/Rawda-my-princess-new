@@ -3,224 +3,275 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rawda ✦</title>
+<title>Rawda | One Beautiful Year ❤️</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{
+    --pink:#e99abb;
+    --rose:#bd6792;
+    --gold:#d9bd82;
+    --bg:#08070c;
+    --white:#fff;
+    --muted:#aaa;
+}
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Tahoma,Arial,sans-serif;
 }
 html{
     scroll-behavior:smooth;
 }
 body{
-    background:#09090f;
+    background:var(--bg);
     color:white;
+    font-family:'Cairo',sans-serif;
     overflow-x:hidden;
 }
 body::before{
     content:"";
     position:fixed;
     inset:0;
+    z-index:-2;
     background:
-    radial-gradient(circle at 20% 20%,#3b123b55,transparent 30%),
-    radial-gradient(circle at 80% 80%,#162d5555,transparent 30%);
+    radial-gradient(circle at 15% 20%,#57234455,transparent 35%),
+    radial-gradient(circle at 85% 80%,#30204c55,transparent 35%);
+}
+.stars{
+    position:fixed;
+    inset:0;
     pointer-events:none;
     z-index:-1;
 }
-/* =========================
-   شريط التنقل
-========================= */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:.15;transform:scale(.7)}
+    to{opacity:1;transform:scale(1.5)}
+}
+/* NAV */
 nav{
     position:fixed;
     top:0;
     width:100%;
-    padding:18px 30px;
+    padding:17px 15px;
     display:flex;
     justify-content:center;
-    gap:30px;
-    background:#09090fcc;
+    gap:25px;
+    background:#08070cdd;
     backdrop-filter:blur(15px);
     z-index:1000;
+    border-bottom:1px solid #ffffff0c;
 }
 nav a{
-    color:#aaa;
+    color:#bbb;
     text-decoration:none;
-    font-size:14px;
+    font-size:13px;
     transition:.3s;
 }
 nav a:hover{
-    color:#e99bc1;
+    color:var(--pink);
 }
-/* =========================
-   الصفحة الرئيسية
-========================= */
-.hero{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:30px;
-}
-.hero-content{
-    animation:fade 1.5s ease;
-}
-@keyframes fade{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-.hero .mini{
-    color:#bd79a1;
-    letter-spacing:4px;
-    margin-bottom:25px;
-}
-.hero h1{
-    font-size:clamp(70px,15vw,140px);
-    font-weight:300;
-}
-.hero h1 span{
-    color:#df8fb7;
-}
-.hero p{
-    color:#aaa;
-    font-size:19px;
-    margin-top:20px;
-    line-height:2;
-}
-.start-btn{
-    display:inline-block;
-    margin-top:40px;
-    padding:15px 35px;
-    border-radius:50px;
-    border:1px solid #bd6792;
-    color:white;
-    text-decoration:none;
-    transition:.4s;
-}
-.start-btn:hover{
-    background:#bd6792;
-    transform:scale(1.05);
-}
-/* =========================
-   الأقسام
-========================= */
+/* GENERAL */
 section{
-    min-height:80vh;
-    padding:100px 7%;
+    min-height:85vh;
+    padding:110px 7%;
     display:flex;
     align-items:center;
     justify-content:center;
 }
 .container{
     width:100%;
-    max-width:1000px;
+    max-width:950px;
 }
 .tag{
-    color:#bd79a1;
-    font-size:13px;
-    letter-spacing:3px;
-    margin-bottom:15px;
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:4px;
+    margin-bottom:20px;
 }
 .title{
-    font-size:40px;
+    font-family:'Amiri',serif;
+    font-size:clamp(32px,6vw,48px);
     font-weight:400;
     margin-bottom:25px;
 }
 .description{
+    color:#aaa;
+    line-height:2.3;
+    font-size:15px;
+}
+/* HERO */
+.hero{
+    min-height:100vh;
+    text-align:center;
+}
+.hero-content{
+    animation:appear 1.5s ease;
+}
+@keyframes appear{
+    from{opacity:0;transform:translateY(35px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.hero .mini{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:25px;
+}
+.hero h1{
+    font-family:'Amiri',serif;
+    font-size:clamp(75px,17vw,155px);
+    font-weight:400;
+    line-height:1.2;
+}
+.hero h1 span{
+    color:var(--pink);
+}
+.hero p{
+    color:#bbb;
+    font-family:'Amiri',serif;
+    font-size:23px;
+    margin-top:15px;
+}
+.hero .sub{
+    font-family:'Cairo',sans-serif;
+    font-size:12px;
+    color:#777;
+    letter-spacing:2px;
+}
+.start-btn{
+    display:inline-block;
+    margin-top:45px;
+    padding:14px 38px;
+    border:1px solid var(--rose);
+    border-radius:50px;
+    color:white;
+    text-decoration:none;
+    transition:.4s;
+}
+.start-btn:hover{
+    background:var(--rose);
+    box-shadow:0 0 30px #bd679255;
+    transform:translateY(-4px);
+}
+/* ANNIVERSARY */
+.anniversary{
+    text-align:center;
+}
+.anniversary-card{
+    margin-top:35px;
+    padding:55px 25px;
+    background:linear-gradient(145deg,#ffffff0d,#ffffff02);
+    border:1px solid #d9bd8233;
+    border-radius:30px;
+    position:relative;
+    overflow:hidden;
+}
+.anniversary-number{
+    font-family:'Amiri',serif;
+    font-size:100px;
+    color:var(--gold);
+    line-height:1.2;
+}
+.anniversary-card h3{
+    font-family:'Amiri',serif;
+    font-size:30px;
+    font-weight:400;
+    color:var(--pink);
+}
+.anniversary-card p{
     color:#999;
+    margin-top:15px;
     line-height:2;
 }
-/* =========================
-   التاريخ
-========================= */
+/* DATE */
 .date-card{
     margin-top:35px;
-    padding:40px;
-    border-radius:25px;
+    padding:35px;
     background:#ffffff08;
-    border:1px solid #ffffff12;
+    border:1px solid #ffffff15;
+    border-radius:25px;
     text-align:center;
 }
 .date{
+    font-family:'Amiri',serif;
     font-size:45px;
-    color:#e39abd;
+    color:var(--pink);
     margin:15px 0;
 }
-.date-text{
-    color:#aaa;
-}
-/* =========================
-   الأغنية
-========================= */
+/* MUSIC */
 .music-box{
     margin-top:35px;
-    padding:35px;
-    border-radius:25px;
-    background:linear-gradient(135deg,#ffffff08,#ffffff03);
-    border:1px solid #ffffff12;
+    padding:40px 20px;
     text-align:center;
+    background:linear-gradient(135deg,#251522,#100d16);
+    border:1px solid #ffffff15;
+    border-radius:28px;
 }
 .music-icon{
     font-size:55px;
     margin-bottom:20px;
+    animation:music 2s infinite;
+}
+@keyframes music{
+    50%{transform:scale(1.12)}
 }
 .music-box h3{
-    font-size:25px;
+    font-family:'Amiri',serif;
+    font-size:30px;
     font-weight:400;
 }
 .music-box p{
-    color:#888;
+    color:#999;
     margin-top:10px;
 }
 .music-btn{
     margin-top:25px;
-    padding:13px 30px;
-    border-radius:50px;
+    padding:13px 35px;
     border:0;
-    background:#d17da5;
+    border-radius:50px;
+    background:var(--rose);
     color:white;
+    font-family:'Cairo',sans-serif;
     cursor:pointer;
-    font-size:16px;
     transition:.3s;
 }
 .music-btn:hover{
     transform:scale(1.06);
-    background:#bd6792;
+    background:var(--pink);
 }
 .music-status{
+    color:var(--gold);
     margin-top:15px;
-    color:#bd79a1;
-    font-size:13px;
+    font-size:12px;
 }
-/* =========================
-   الشعر
-========================= */
+/* POEM */
 .poem-box{
-    margin-top:40px;
-    padding:45px;
-    border-right:2px solid #bd6792;
-    background:#ffffff05;
-    border-radius:15px;
+    margin-top:35px;
+    padding:45px 30px;
+    background:#ffffff06;
+    border-right:2px solid var(--gold);
+    border-radius:20px;
 }
 .poem{
-    font-size:23px;
-    line-height:2.5;
+    font-family:'Amiri',serif;
+    font-size:25px;
+    line-height:2.4;
+    color:#eee;
 }
 .poem-author{
+    color:var(--gold);
     margin-top:30px;
-    color:#bd79a1;
+    font-size:13px;
 }
-/* =========================
-   العداد
-========================= */
+/* COUNTER */
 .counter-box{
     margin-top:35px;
     display:grid;
@@ -228,543 +279,465 @@ section{
     gap:15px;
 }
 .counter-item{
-    background:#ffffff08;
-    border:1px solid #ffffff10;
-    border-radius:20px;
     padding:30px 10px;
     text-align:center;
+    border-radius:20px;
+    background:#ffffff08;
+    border:1px solid #ffffff12;
 }
 .counter-number{
     font-size:35px;
-    color:#dd91b5;
+    color:var(--pink);
 }
 .counter-label{
     color:#888;
-    margin-top:8px;
+    font-size:13px;
 }
-/* =========================
-   السؤال
-========================= */
+/* QUESTION */
 .question{
     margin-top:30px;
     padding:30px;
-    background:#ffffff07;
-    border-radius:20px;
-    border:1px solid #ffffff10;
+    background:#ffffff08;
+    border:1px solid #ffffff12;
+    border-radius:22px;
 }
 .question h3{
+    font-family:'Amiri',serif;
+    font-size:25px;
     font-weight:400;
     margin-bottom:20px;
 }
 .options{
     display:flex;
-    gap:10px;
     flex-wrap:wrap;
+    gap:10px;
 }
 .option{
-    padding:12px 20px;
-    border-radius:30px;
-    border:1px solid #ffffff20;
+    padding:11px 20px;
+    border-radius:50px;
+    border:1px solid #ffffff25;
     background:transparent;
     color:white;
+    font-family:'Cairo',sans-serif;
     cursor:pointer;
     transition:.3s;
 }
 .option:hover{
-    background:#bd6792;
+    background:var(--rose);
 }
 .answer{
     display:none;
+    color:var(--pink);
     margin-top:20px;
-    color:#df9ebe;
+    line-height:2;
 }
-/* =========================
-   الرسالة المخفية
-========================= */
+/* SECRET */
 .secret-btn{
-    margin-top:30px;
-    padding:15px 30px;
-    border-radius:50px;
+    margin-top:25px;
+    padding:14px 35px;
     background:transparent;
-    border:1px solid #bd6792;
+    border:1px solid var(--gold);
     color:white;
+    border-radius:50px;
+    font-family:'Cairo',sans-serif;
     cursor:pointer;
 }
 .secret{
     display:none;
-    margin-top:25px;
-    padding:30px;
-    border-radius:20px;
-    background:#bd679211;
-    color:#ccc;
-    line-height:2;
+    margin-top:30px;
+    padding:35px;
+    background:#bd679213;
+    border:1px solid #bd679233;
+    border-radius:22px;
+    font-family:'Amiri',serif;
+    font-size:22px;
+    line-height:2.3;
+    color:#eee;
 }
-/* =========================
-   القلب
-========================= */
+/* HEART */
 .love-section{
-    min-height:60vh;
+    min-height:65vh;
     text-align:center;
 }
 .love-container{
     display:flex;
     flex-direction:column;
     align-items:center;
-    justify-content:center;
 }
 .love-heart{
     font-size:90px;
     cursor:pointer;
     animation:heartbeat 1.4s infinite;
-    transition:.3s;
     user-select:none;
 }
-.love-heart:hover{
-    transform:scale(1.15);
-}
 @keyframes heartbeat{
-    0%,100%{
-        transform:scale(1);
-    }
-    50%{
-        transform:scale(1.15);
-    }
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.16)}
 }
 .love-message{
     opacity:0;
-    transform:translateY(20px) scale(.8);
-    margin-top:25px;
+    transform:translateY(20px);
+    transition:.7s;
+    margin-top:30px;
+    color:var(--pink);
+    font-family:'Amiri',serif;
     font-size:35px;
-    color:#df91b7;
-    font-weight:bold;
-    transition:.6s;
-    pointer-events:none;
 }
 .love-message.show{
     opacity:1;
-    transform:translateY(0) scale(1);
+    transform:translateY(0);
 }
-/* =========================
-   النهاية
-========================= */
+/* FOOTER */
 .final{
-    min-height:100vh;
+    min-height:75vh;
     text-align:center;
 }
 .final h2{
-    font-size:65px;
-    font-weight:300;
-    color:#df91b7;
+    font-family:'Amiri',serif;
+    font-size:75px;
+    font-weight:400;
+    color:var(--pink);
 }
-.final p{
+.final .quote{
+    font-family:'Amiri',serif;
+    font-size:23px;
+    color:#bbb;
     margin-top:20px;
-    color:#888;
 }
-/* =========================
-   الموبايل
-========================= */
+.final .signature{
+    margin-top:45px;
+    color:var(--gold);
+    font-size:13px;
+    letter-spacing:2px;
+}
+/* MOBILE */
 @media(max-width:600px){
     nav{
-        gap:15px;
-        padding:15px 10px;
-        overflow-x:auto;
         justify-content:flex-start;
+        overflow-x:auto;
+        gap:20px;
         white-space:nowrap;
     }
     nav a{
         font-size:11px;
-        flex-shrink:0;
     }
     section{
-        padding:80px 5%;
+        padding:90px 6%;
     }
     .title{
-        font-size:32px;
+        font-size:34px;
     }
     .counter-box{
         grid-template-columns:1fr;
     }
     .poem{
-        font-size:19px;
+        font-size:20px;
     }
     .date{
-        font-size:34px;
+        font-size:35px;
     }
-    .love-heart{
+    .anniversary-number{
         font-size:75px;
     }
+    .secret{
+        font-size:19px;
+    }
     .love-message{
-        font-size:28px;
+        font-size:27px;
+    }
+    .final h2{
+        font-size:60px;
     }
 }
 </style>
 </head>
 <body>
-<!-- =========================
-     شريط التنقل
-========================= -->
+<div class="stars" id="stars"></div>
 <nav>
 <a href="#start">البداية</a>
-<a href="#first">أول تواصل</a>
-<a href="#music-section">أغنية</a>
-<a href="#poem">قصيدة إهداء للأميرة</a>
-<a href="#moments">التفاصيل</a>
+<a href="#anniversary">الذكرى</a>
+<a href="#music-section">أغنيتنا</a>
+<a href="#poem">القصيدة</a>
+<a href="#moments">الوقت</a>
+<a href="#secret-section">رسالة خاصة</a>
 </nav>
-<!-- =========================
-     البداية
-========================= -->
+<!-- HERO -->
 <section class="hero" id="start">
 <div class="hero-content">
 <div class="mini">
-    A LITTLE PLACE FOR
+A BEAUTIFUL STORY
 </div>
-<h1>
-    <span>R</span>awda
-</h1>
+<h1><span>R</span>awda</h1>
 <p>
-    يا أميرتي الحلوة يا أحلى اشي بحياتي
+عامٌ من الحكاية، وروضة أجمل تفاصيلها.
 </p>
-<a href="#first" class="start-btn">
-    ابدأي ✦
+<p class="sub">
+ONE YEAR • COUNTLESS MEMORIES
+</p>
+<a href="#anniversary" class="start-btn">
+افتحي حكايتنا ✦
 </a>
 </div>
 </section>
-<!-- =========================
-     أول مرة حكينا
-========================= -->
-<section id="first">
+<!-- ANNIVERSARY -->
+<section class="anniversary" id="anniversary">
 <div class="container">
-<div class="tag">
-    01 — FIRST CHAT
-</div>
+<div class="tag">01 — OUR ANNIVERSARY</div>
 <h2 class="title">
-    أول مرة حكيت معك، الشات الي غير حياتي
+إلى ذكرى لا تشبه سواها
 </h2>
 <p class="description">
-    كل قصة إلها بداية...
-    وهذه بداية الحكاية.
+في مثل هذا اليوم بدأت حكاية صغيرة،
+لم أكن أعلم حينها أن محادثة عابرة
+ستصبح ذكرى تستحق أن أحتفل بها.
 </p>
-<div class="date-card">
-<div class="date">
-    31 / 12 / 2025
+<div class="anniversary-card">
+<div class="anniversary-number">01</div>
+<h3>عامٌ على معرفتي بكِ</h3>
+<p>
+اثنا عشر شهرًا من الذكريات،
+ومن التفاصيل التي جعلت لهذه الحكاية
+مكانًا خاصًا في القلب.
+</p>
 </div>
-<div class="date-text">
-    أول مرة حكيت مع البرنسس
+<div class="date-card">
+<div class="tag">THE BEGINNING</div>
+<div class="date">31 / 12 / 2025</div>
+<div class="description">
+اليوم الذي بدأت فيه حكايتنا ❤️
 </div>
 </div>
 </div>
 </section>
-<!-- =========================
-     الأغنية
-========================= -->
+<!-- MUSIC -->
 <section id="music-section">
 <div class="container">
-<div class="tag">
-    02 — OUR SONG
-</div>
-<h2 class="title">
-    أغنية من محمد إلك 🎵
-</h2>
+<div class="tag">02 — OUR SONG</div>
+<h2 class="title">لأن بعض الأغاني تحكي ما نعجز عن قوله</h2>
 <p class="description">
-    أغنية كاظم الساهر — تاريخ ميلادي
+هناك أغانٍ لا نسمعها فحسب،
+بل ترتبط في ذاكرتنا بأشخاص وتفاصيل.
+وهذه الأغنية اخترتها لكِ.
 </p>
 <div class="music-box">
-<div class="music-icon">
-    🎵
-</div>
-<h3>
-    تاريخ ميلادي — كاظم الساهر
-</h3>
-<p>
-    شغّلي الأغنية يا أميرتي
-</p>
-<button
-    class="music-btn"
-    onclick="playMusic()"
-    id="musicButton"
->
-    ▶ تشغيل الأغنية
+<div class="music-icon">🎵</div>
+<h3>تاريخ ميلادي</h3>
+<p>كاظم الساهر</p>
+<button class="music-btn" onclick="playMusic()" id="musicButton">
+▶ تشغيل الأغنية
 </button>
 <div class="music-status" id="musicStatus">
-    جاهزة للتشغيل 🎧
+أغنيتكِ تنتظر أن تبدئيها 🎧
 </div>
 <audio id="music" preload="metadata">
-    <source
-        src="كاظم الساهر - تاريخ ميلادي ( ألبوم مع الحب ).mp3"
-        type="audio/mpeg"
-    >
-    متصفحك لا يدعم تشغيل الصوت.
+<source src="كاظم الساهر - تاريخ ميلادي ( ألبوم مع الحب ).mp3" type="audio/mpeg">
 </audio>
 </div>
 </div>
 </section>
-<!-- =========================
-     الشعر
-========================= -->
+<!-- POEM -->
 <section id="poem">
 <div class="container">
-<div class="tag">
-    03 — POETRY
-</div>
-<h2 class="title">
-    حكي صغير إلك
-</h2>
+<div class="tag">03 — A POEM FOR YOU</div>
+<h2 class="title">إلى صاحبة العينين البنيّتين</h2>
+<p class="description">
+بعض الجمال لا تكفيه اللغة،
+لكنّ القصائد تحاول...
+</p>
 <div class="poem-box">
 <div class="poem">
-يا روضةُ، يا اسمًا إذا مرَّ بخاطري<br>
-أضاءَ من الذكرى طريقًا في المدى
+يا روضةَ القلبِ، يا أُنسًا ألوذُ بهِ<br>
+إذا تضايقَ من أيّامِنا الأملُ
 <br><br>
-ولكِ من الحروفِ قصيدةٌ لا تنتهي<br>
-كلما قلتُ انتهيتُ... أعودُ من ابتدا
+عيناكِ بُنيّتانِ، لكنّ في لونهما<br>
+دفءُ المساءِ، وسحرٌ ليسَ يُحتملُ
 <br><br>
-إن كان للجمالِ مكانٌ في الكلام<br>
-فبعضُ الكلامِ حين يُقالُ... يُشبهكِ
+كأنّما القهوةُ الأولى إذا امتزجتْ<br>
+بضوءِ فجرٍ، ففي عينيكِ تكتملُ
+<br><br>
+ما كانَ حُسنُكِ في عينيكِ منفردًا<br>
+فالروحُ أجملُ، والأخلاقُ والخجلُ
+<br><br>
+مرّتْ سنةٌ، وما زالتْ حكايتُنا<br>
+أجملَ من كلِّ ما قد قيلَ أو كُتِبوا
+<br><br>
+إن كانَ للعامِ ذكرى أفتخرُ بها<br>
+فأنتِ أجملُ ما في العامِ يا أملُ
 </div>
 <div class="poem-author">
-    — إلى أميرتي روضة ❤️
+— إلى روضة، في ذكرى عامنا الأول ❤️
 </div>
 </div>
 </div>
 </section>
-<!-- =========================
-     عداد الأيام
-========================= -->
+<!-- COUNTER -->
 <section id="moments">
 <div class="container">
-<div class="tag">
-    04 — TIME
-</div>
-<h2 class="title">
-    وقديش صار؟ ⏳
-</h2>
+<div class="tag">04 — TIME & MEMORIES</div>
+<h2 class="title">كم مضى على بداية الحكاية؟</h2>
 <p class="description">
-    من أول يوم حكينا لليوم...
+من أول محادثة بيننا وحتى هذه اللحظة...
 </p>
 <div class="counter-box">
 <div class="counter-item">
-<div class="counter-number" id="days">
-    0
-</div>
-<div class="counter-label">
-    يوم
-</div>
+<div class="counter-number" id="days">0</div>
+<div class="counter-label">يوم</div>
 </div>
 <div class="counter-item">
-<div class="counter-number" id="hours">
-    0
-</div>
-<div class="counter-label">
-    ساعة
-</div>
+<div class="counter-number" id="hours">0</div>
+<div class="counter-label">ساعة</div>
 </div>
 <div class="counter-item">
-<div class="counter-number" id="minutes">
-    0
-</div>
-<div class="counter-label">
-    دقيقة
-</div>
+<div class="counter-number" id="minutes">0</div>
+<div class="counter-label">دقيقة</div>
 </div>
 </div>
 </div>
 </section>
-<!-- =========================
-     سؤال تفاعلي
-========================= -->
+<!-- QUESTION -->
 <section>
 <div class="container">
-<div class="tag">
-    05 — JUST FOR FUN
-</div>
-<h2 class="title">
-    سؤال صغير 😌
-</h2>
+<div class="tag">05 — A LITTLE QUESTION</div>
+<h2 class="title">سؤال للأميرة 👑</h2>
 <div class="question">
-<h3>
-    شو أحلى اشي فيكي؟
-</h3>
+<h3>برأيكِ، ما أجمل ما يميّزكِ؟</h3>
 <div class="options">
-<button class="option" onclick="answer('الضحكة ❤️')">
-    الضحكة
-</button>
-<button class="option" onclick="answer('العيون 🫶')">
-    العيون
-</button>
-<button class="option" onclick="answer('الشخصية ✨')">
-    الشخصية
-</button>
-<button class="option" onclick="answer('كلهم 😭')">
-    كلهم
-</button>
+<button class="option" onclick="answer(1)">عينيّ 👀</button>
+<button class="option" onclick="answer(2)">ابتسامتي ❤️</button>
+<button class="option" onclick="answer(3)">شخصيتي ✨</button>
+<button class="option" onclick="answer(4)">كلّ ما سبق 😌</button>
 </div>
-<div class="answer" id="answer">
-</div>
+<div class="answer" id="answer"></div>
 </div>
 </div>
 </section>
-<!-- =========================
-     رسالة مخفية
-========================= -->
-<section>
+<!-- SECRET -->
+<section id="secret-section">
 <div class="container">
-<div class="tag">
-    06 — SECRET
-</div>
-<h2 class="title">
-    في شيء مخبّى هون 👀
-</h2>
+<div class="tag">06 — A PRIVATE LETTER</div>
+<h2 class="title">هناك كلامٌ لم أقلْه بعد...</h2>
 <p class="description">
-    إذا وصلتي لهون... اضغطي.
+هذه الفقرة لكِ وحدكِ.
 </p>
 <button class="secret-btn" onclick="showSecret()">
-    افتحي ✦
+افتحي رسالتكِ ✦
 </button>
 <div class="secret" id="secret">
-يا عيوني،
+إلى روضة...
 <br><br>
-ما بدي أحكي كلام كثير...
-<br>
-بس بكفي وجودك بحياتي.
+مرّ عامٌ على معرفتي بكِ، وأردتُ أن أجعل لهذا اليوم شيئًا مختلفًا؛ لأنّ بعض المناسبات تستحقّ أكثر من كلمة عابرة.
 <br><br>
-والله ما عمري حلاقي زيك،
-يا برنسس حياتي كلها،
-يا نور حياتي إنتِ.
+لا أعرف ماذا تخبّئ لنا الأيام القادمة، لكنّني أتمنى أن تحمل لكِ من الفرح ما يليق بقلبكِ، ومن النجاح ما يليق بأحلامكِ، ومن الطمأنينة ما يجعل أيامكِ أجمل.
 <br><br>
-وإنتِ أحلى اشي بحياتي. ❤️
+أريدكِ أن تعرفي أنّ معرفتكِ كانت من التفاصيل الجميلة التي أعتزّ بها، وأنّ لكِ في هذه الحكاية مكانةً لا تختصرها الكلمات.
+<br><br>
+وإن كان لي أن أختار أمنيةً واحدةً في ذكرى عامنا الأول، فهي أن تبقي بخير، وأن لا تفقد عيناكِ ذلك البريق الجميل، ولا يفارق وجهكِ ذلك النور.
+<br><br>
+كلّ عامٍ وأنتِ بخير يا روضة.
+<br><br>
+وكلّ عامٍ وهذه الحكاية تحمل ذكرى جميلة أخرى. ❤️
+<br><br>
+— محمد
 </div>
 </div>
 </section>
-<!-- =========================
-     القلب
-========================= -->
+<!-- HEART -->
 <section class="love-section">
 <div class="love-container">
-<div
-    class="love-heart"
-    onclick="showLove()"
-    title="اضغطي ❤️"
->
-    ❤️
+<div class="tag">ONE LAST THING</div>
+<div class="love-heart" onclick="showLove()">
+❤️
 </div>
 <div class="love-message" id="loveMessage">
-    I LOVE YOU ❤️
+عامٌ جميل لأنكِ جزءٌ منه ❤️
 </div>
 </div>
 </section>
-<!-- =========================
-     النهاية
-========================= -->
+<!-- FINAL -->
 <section class="final">
 <div class="container">
-<h2>
-    Rawda ✦
-</h2>
-<p>
-    إلى أميرتي، من شخص يحب البرنسس.
+<h2>Rawda ✦</h2>
+<p class="quote">
+بعض الأشخاص لا تتكرر حكاياتهم...
+وأنتِ واحدةٌ من أجمل الحكايات.
+</p>
+<div class="signature">
+WITH LOVE — MOHAMMAD
+</div>
+<p style="margin-top:50px;color:#555;font-size:11px">
+31 DECEMBER 2026
 </p>
 </div>
 </section>
 <script>
-/* =========================
-   تشغيل الأغنية
-========================= */
+/* STARS */
+const stars = document.getElementById("stars");
+for(let i=0;i<100;i++){
+    const star = document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDelay=Math.random()*3+"s";
+    stars.appendChild(star);
+}
+/* MUSIC */
 function playMusic(){
-    const music =
-        document.getElementById("music");
-    const button =
-        document.getElementById("musicButton");
-    const status =
-        document.getElementById("musicStatus");
+    const music=document.getElementById("music");
+    const button=document.getElementById("musicButton");
+    const status=document.getElementById("musicStatus");
     if(music.paused){
-        music.play()
-        .then(() => {
-            button.innerHTML =
-                "⏸ إيقاف الأغنية";
-            status.innerText =
-                "الأغنية تعمل الآن 🎵";
-        })
-        .catch(() => {
-            status.innerText =
-                "تأكد أن ملف الأغنية موجود بجانب index.html";
+        music.play().then(()=>{
+            button.innerHTML="⏸ إيقاف الأغنية";
+            status.innerText="تُعزف الآن أغنيتكِ 🎵";
+        }).catch(()=>{
+            status.innerText="تأكد من وجود ملف الأغنية بجانب index.html";
         });
     }else{
         music.pause();
-        button.innerHTML =
-            "▶ تشغيل الأغنية";
-        status.innerText =
-            "تم إيقاف الأغنية";
+        button.innerHTML="▶ تشغيل الأغنية";
+        status.innerText="تم إيقاف الأغنية";
     }
 }
-/* عند انتهاء الأغنية */
-document
-.getElementById("music")
-.addEventListener("ended", function(){
-    document.getElementById("musicButton").innerHTML =
-        "▶ تشغيل الأغنية";
-    document.getElementById("musicStatus").innerText =
-        "انتهت الأغنية 🎵";
+document.getElementById("music").addEventListener("ended",()=>{
+    document.getElementById("musicButton").innerHTML="▶ تشغيل الأغنية";
+    document.getElementById("musicStatus").innerText="انتهت الأغنية ❤️";
 });
-/* =========================
-   عداد الأيام
-========================= */
-const firstDate =
-    new Date("2025-12-31T00:00:00");
+/* COUNTER */
+const firstDate = new Date("2025-12-31T00:00:00+03:00");
 function updateCounter(){
-    const now =
-        new Date();
-    const difference =
-        now - firstDate;
-    const totalMinutes =
-        Math.floor(difference / 60000);
-    const days =
-        Math.floor(totalMinutes / 1440);
-    const hours =
-        Math.floor(
-            (totalMinutes % 1440) / 60
-        );
-    const minutes =
-        totalMinutes % 60;
-    document.getElementById("days").innerText =
-        days;
-    document.getElementById("hours").innerText =
-        hours;
-    document.getElementById("minutes").innerText =
-        minutes;
+    const now=new Date();
+    const difference=Math.max(0,now-firstDate);
+    const totalMinutes=Math.floor(difference/60000);
+    const days=Math.floor(totalMinutes/1440);
+    const hours=Math.floor((totalMinutes%1440)/60);
+    const minutes=totalMinutes%60;
+    document.getElementById("days").innerText=days;
+    document.getElementById("hours").innerText=hours;
+    document.getElementById("minutes").innerText=minutes;
 }
 updateCounter();
 setInterval(updateCounter,60000);
-/* =========================
-   السؤال التفاعلي
-========================= */
-function answer(text){
-    const box =
-        document.getElementById("answer");
-    box.innerText =
-        "اختيار حلو... " + text;
-    box.style.display =
-        "block";
+/* QUESTION */
+function answer(choice){
+    const box=document.getElementById("answer");
+    const messages={
+        1:"اختيار متوقّع... عيناكِ لهما قصيدة خاصة أصلًا ❤️",
+        2:"ابتسامتكِ قادرة على جعل أبسط الأيام أجمل ✨",
+        3:"وهذا ما يجعل حضوركِ مختلفًا عن الجميع.",
+        4:"إجابة صحيحة، أخيرًا اتفقنا على شيء! 😂❤️"
+    };
+    box.innerText=messages[choice];
+    box.style.display="block";
 }
-/* =========================
-   الرسالة المخفية
-========================= */
+/* SECRET */
 function showSecret(){
-    const secret =
-        document.getElementById("secret");
-    if(secret.style.display === "block"){
-        secret.style.display =
-            "none";
-    }else{
-        secret.style.display =
-            "block";
-    }
+    const secret=document.getElementById("secret");
+    secret.style.display=
+        secret.style.display==="block"?"none":"block";
 }
-/* =========================
-   القلب ❤️
-========================= */
+/* HEART */
 function showLove(){
-    const message =
-        document.getElementById("loveMessage");
-    message.classList.toggle("show");
+    document.getElementById("loveMessage").classList.toggle("show");
 }
 </script>
 </body>
