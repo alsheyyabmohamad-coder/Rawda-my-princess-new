@@ -205,8 +205,6 @@ section{
 .music-box p{
     color:#999;
     margin-top:10px;
-    font-size:14px;
-    font-weight:400;
 }
 .music-btn{
     margin-top:25px;
@@ -298,3 +296,391 @@ section{
     display:none;
     color:#e99abb;
     margin-top:20px;
+    line-height:2.4;
+    font-family:'Amiri',serif;
+    font-size:22px;
+    animation:appear .5s ease;
+}
+/* SECRET */
+.secret-btn{
+    margin-top:25px;
+    padding:14px 35px;
+    background:transparent;
+    border:1px solid #d9bd82;
+    color:white;
+    border-radius:50px;
+    cursor:pointer;
+}
+.secret{
+    display:none;
+    margin-top:30px;
+    padding:35px;
+    background:#bd679213;
+    border:1px solid #bd679233;
+    border-radius:22px;
+    font-size:17px;
+    line-height:2.3;
+    color:#eee;
+}
+/* HEART */
+.love-section{
+    min-height:60vh;
+    text-align:center;
+}
+.love-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+.love-heart{
+    font-size:90px;
+    cursor:pointer;
+    animation:heartbeat 1.4s infinite;
+}
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+}
+.love-message{
+    opacity:0;
+    transform:translateY(20px);
+    transition:.7s;
+    margin-top:30px;
+    color:#e99abb;
+    font-family:'Amiri',serif;
+    font-size:32px;
+}
+.love-message.show{
+    opacity:1;
+    transform:translateY(0);
+}
+/* FINAL */
+.final{
+    min-height:75vh;
+    text-align:center;
+}
+.final h2{
+    font-family:'Amiri',serif;
+    font-size:75px;
+    font-weight:400;
+    color:#e99abb;
+}
+.final .quote{
+    font-family:'Amiri',serif;
+    font-size:23px;
+    color:#bbb;
+    margin-top:20px;
+}
+.final .signature{
+    margin-top:45px;
+    color:#d9bd82;
+    font-size:13px;
+    letter-spacing:2px;
+}
+/* MOBILE */
+@media(max-width:600px){
+    nav{
+        justify-content:flex-start;
+        overflow-x:auto;
+        gap:20px;
+        white-space:nowrap;
+    }
+    nav a{font-size:11px}
+    section{padding:90px 6%}
+    .counter-box{grid-template-columns:1fr}
+    .poem{font-size:20px}
+    .date{font-size:35px}
+    .anniversary-number{font-size:75px}
+    .secret{font-size:16px}
+    .love-message{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<nav>
+<a href="#start">البداية</a>
+<a href="#anniversary">عامنا الأول</a>
+<a href="#music-section">أغنيتنا</a>
+<a href="#poem">إلك</a>
+<a href="#moments">العداد</a>
+<a href="#secret-section">رسالة إلك</a>
+</nav>
+<!-- البداية -->
+<section class="hero" id="start">
+<div class="hero-content">
+<div class="mini">A LITTLE SURPRISE FOR YOU</div>
+<h1><span>R</span>awda</h1>
+<p>يا روضة، شو هالحلا؟ ❤️</p>
+<p class="sub">عام كامل من يوم ما عرفتك</p>
+<a href="#anniversary" class="start-btn">
+يلا افتحي المفاجأة ✨
+</a>
+</div>
+</section>
+<!-- الذكرى -->
+<section class="anniversary" id="anniversary">
+<div class="container">
+<div class="tag">01 — OUR STORY</div>
+<h2 class="title">معقول صارلنا سنة؟ ❤️</h2>
+<p class="description">
+بتعرفي شو الغريب؟
+إنه قبل سنة من هسا ما كنت بعرف إنك رح تصيري من الناس اللي إلهم مكانة حلوة عندي.
+كانت مجرد بداية حكي، وما كنت متخيل إنه رح يمر عام كامل ونحتفل بهاليوم.
+</p>
+<div class="anniversary-card">
+<div class="anniversary-number">01</div>
+<h3>سنة على معرفتي فيكي</h3>
+<p>
+365 يوم مرّوا، وفيهم تفاصيل وذكريات وحكي كثير.
+وبصراحة، مبسوط إنه صار عندي ذكرى حلوة زي هاي.
+</p>
+</div>
+<div class="date-card">
+<div class="tag">THE DAY IT STARTED</div>
+<div class="date">31 / 12 / 2025</div>
+<div class="description">
+أول يوم حكينا فيه ❤️
+</div>
+</div>
+</div>
+</section>
+<!-- الأغنية -->
+<section id="music-section">
+<div class="container">
+<div class="tag">02 — OUR SONG</div>
+<h2 class="title">أغنيتنا اللي إلها حكاية 🎵</h2>
+<p class="description">
+مش كل أغنية بتكون مجرد لحن وكلمات،
+في أغاني بتصير مرتبطة بأشخاص وذكريات،
+وهاي الأغنية بالذات إلها مكانها وحكايتها بيني وبينكِ.
+</p>
+<div class="music-box">
+<div class="music-icon">🎵</div>
+<h3>تاريخ ميلادي</h3>
+<p>كاظم الساهر — أغنيتنا ❤️</p>
+<button class="music-btn" onclick="playMusic()" id="musicButton">
+▶ شغّلي أغنيتنا
+</button>
+<div class="music-status" id="musicStatus">
+إلنا فيها ذكرى غير عن كل الأغاني 🎧
+</div>
+<audio id="music" preload="metadata">
+<source src="كاظم الساهر - تاريخ ميلادي ( ألبوم مع الحب ).mp3" type="audio/mpeg">
+</audio>
+</div>
+</div>
+</section>
+<!-- القصيدة -->
+<section id="poem">
+<div class="container">
+<div class="tag">03 — JUST FOR YOU</div>
+<h2 class="title">طيب اسمعي هالكم بيت ❤️</h2>
+<p class="description">
+حاولت أوصفك بالكلام، بس شكله الموضوع أصعب مما توقعت.
+</p>
+<div class="poem-box">
+<div class="poem">
+يا روضة، يا حلوة عيوني ونظراتي<br>
+يا أجمل صدفة مرّت بكلّ حياتي
+<br><br>
+رجلٌ وما استسلمْتُ قَبْلُ لفارسٍ،<br>
+مالي أمامَ عيونِها مستسلِمُ؟!
+<br><br>
+أأعودُ منتصِراً بكلِّ معاركي،<br>
+وأمامَ عَيْنيها البريئةِ أُهْزَمُ؟!
+<br><br>
+أنا شاعرٌ ما أسعفتْهُ حروفُهُ،<br>
+الحبُّ من لغةِ المشاعرِ أعظمُ
+<br><br>
+لي ألفُ بيتٍ بالفصيحِ أجدْتُها،<br>
+لكنَّني في حبِّها أتلعثمُ!
+<br><br>
+والحلو فيكي مش بس عيونك وملامحك<br>
+حتى حكيك وضحكتك وكل تفاصيلك
+<br><br>
+مرّت سنة، ولسّا الحكاية حلوة<br>
+ولسّا إلك مكانة بين كلّ حكاياتي
+</div>
+<div class="poem-author">
+— من محمد لروضة ❤️
+</div>
+</div>
+</div>
+</section>
+<!-- العداد -->
+<section id="moments">
+<div class="container">
+<div class="tag">04 — TIME FLIES</div>
+<h2 class="title">قديش صارلنا؟ ⏳</h2>
+<p class="description">
+من أول مرة حكينا لحد هسا...
+</p>
+<div class="counter-box">
+<div class="counter-item">
+<div class="counter-number" id="days">0</div>
+<div class="counter-label">يوم</div>
+</div>
+<div class="counter-item">
+<div class="counter-number" id="hours">0</div>
+<div class="counter-label">ساعة</div>
+</div>
+<div class="counter-item">
+<div class="counter-number" id="minutes">0</div>
+<div class="counter-label">دقيقة</div>
+</div>
+</div>
+</div>
+</section>
+<!-- السؤال الشعري -->
+<section>
+<div class="container">
+<div class="tag">05 — A LITTLE SURPRISE</div>
+<h2 class="title">اختاري إلك بيتين شعر ❤️</h2>
+<p class="description">
+كل اختيار إله كلام حلو، بس اختاري اللي بتحبيه.
+</p>
+<div class="question">
+<h3>أي قصيدة بتحبي تكون إلك؟</h3>
+<div class="options">
+<button class="option" onclick="answer(1)">العينين 🤎</button>
+<button class="option" onclick="answer(2)">الضحكة ❤️</button>
+<button class="option" onclick="answer(3)">الروح ✨</button>
+<button class="option" onclick="answer(4)">الجمال 🌷</button>
+</div>
+<div class="answer" id="answer"></div>
+</div>
+</div>
+</section>
+<!-- الرسالة المخفية -->
+<section id="secret-section">
+<div class="container">
+<div class="tag">06 — A LITTLE SECRET</div>
+<h2 class="title">في إشي بدي أحكيلك إياه...</h2>
+<p class="description">
+إذا وصلتي لهون، اضغطي وافتحي رسالتك.
+</p>
+<button class="secret-btn" onclick="showSecret()">
+افتحي الرسالة ❤️
+</button>
+<div class="secret" id="secret">
+يا روضة ❤️
+<br><br>
+مش عارف من وين أبلّش، بس عنجد مش مستوعب إنه صارلنا سنة من أول ما حكينا.
+<br><br>
+سنة كاملة! 😂❤️
+<br><br>
+بدي أحكيلك إنه معرفتي فيكي كانت من الأشياء الحلوة اللي صارت معي، وإنه في تفاصيل صغيرة منك بتضل عالقة بالبال، حتى لو كانت مجرد كلمة أو ضحكة أو حكي عادي.
+<br><br>
+وبعرف إنه مهما كتبت هون مش رح أقدر أوصف كل اللي بدي أحكيه، بس حبيت أعملك هالموقع عشان يكون عندك إشي مختلف تتذكري فيه هاليوم.
+<br><br>
+بتمنالك سنة كلها فرح ونجاح وراحة بال، وتحققي فيها كل إشي بتتمنيه.
+<br><br>
+وضلّي زي ما إنتِ، بنفس روحك الحلوة وضحكتك اللي إلها حكاية لحالها.
+<br><br>
+كل سنة وإنتِ بخير يا روضة، وإن شاء الله تكون هاي مجرد أول ذكرى من ذكريات حلوة كثير جاية.
+<br><br>
+محمد ❤️
+</div>
+</div>
+</section>
+<!-- القلب -->
+<section class="love-section">
+<div class="love-container">
+<div class="tag">ONE LAST THING</div>
+<div class="love-heart" onclick="showLove()">
+❤️
+</div>
+<div class="love-message" id="loveMessage">
+يا رب تضل أيامك كلها حلوة ❤️
+</div>
+</div>
+</section>
+<!-- النهاية -->
+<section class="final">
+<div class="container">
+<h2>Rawda ✦</h2>
+<p class="quote">
+سنة حلوة مرّت، وإن شاء الله الجاي أحلى ❤️
+</p>
+<div class="signature">
+MADE BY MOHAMMAD
+</div>
+<p style="margin-top:50px;color:#555;font-size:11px">
+31 DECEMBER 2026
+</p>
+</div>
+</section>
+<script>
+/* النجوم */
+const stars=document.getElementById("stars");
+for(let i=0;i<100;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDelay=Math.random()*3+"s";
+    stars.appendChild(star);
+}
+/* الأغنية */
+function playMusic(){
+    const music=document.getElementById("music");
+    const button=document.getElementById("musicButton");
+    const status=document.getElementById("musicStatus");
+    if(music.paused){
+        music.play().then(()=>{
+            button.innerHTML="⏸ وقّفي الأغنية";
+            status.innerText="أغنيتنا شغّالة 🎵";
+        }).catch(()=>{
+            status.innerText="تأكدي إن ملف الأغنية موجود جنب الموقع.";
+        });
+    }else{
+        music.pause();
+        button.innerHTML="▶ شغّلي أغنيتنا";
+        status.innerText="وقفنا الأغنية شوي ❤️";
+    }
+}
+document.getElementById("music").addEventListener("ended",()=>{
+    document.getElementById("musicButton").innerHTML="▶ شغّلي أغنيتنا";
+    document.getElementById("musicStatus").innerText="خلصت أغنيتنا 🎵";
+});
+/* العداد */
+const firstDate=new Date("2025-12-31T00:00:00+03:00");
+function updateCounter(){
+    const now=new Date();
+    const difference=Math.max(0,now-firstDate);
+    const totalMinutes=Math.floor(difference/60000);
+    const days=Math.floor(totalMinutes/1440);
+    const hours=Math.floor((totalMinutes%1440)/60);
+    const minutes=totalMinutes%60;
+    document.getElementById("days").innerText=days;
+    document.getElementById("hours").innerText=hours;
+    document.getElementById("minutes").innerText=minutes;
+}
+updateCounter();
+setInterval(updateCounter,60000);
+/* أبيات الشعر */
+function answer(choice){
+    const box=document.getElementById("answer");
+    const poems={
+        1:"عيناكِ مثلُ الليلِ في هدوئهِ 🤎<br>وفيهما من سحرِ الجمالِ حكايةُ<br><br>إن مرَّ طيفُكِ في خيالي لحظةً<br>عادتْ لعيني من عيونكِ روايةُ",
+        2:"يا صاحبةَ الضحكةِ اللي ما إلها مثيل ❤️<br>ضحكتكِ بتخلّي أبسطَ أيامي عيد<br><br>لو كان للفرحِ عنوانٌ أدوّر عليه<br>بلاقيه بضحكتكِ من بعيد",
+        3:"في روحكِ الحلوةِ أشياءٌ ما بتنحكى ✨<br>وفي طيبتكِ معنى الجمالِ الحقيقي<br><br>ما كلُّ حلوٍ يلفتُ القلبَ نظرةً<br>بعضُ القلوبِ جمالُها شيءٌ عميقُ",
+        4:"يا روضةُ، الجمالُ أمامَ حسنكِ حائرُ 🌷<br>والشعرُ مهما قالَ يبقى قاصرُ<br><br>ما بينَ وجهكِ واللطافةِ قصةٌ<br>حتى الكلامُ أمامَ وصفكِ خاسرُ"
+    };
+    box.innerHTML=poems[choice];
+    box.style.display="block";
+}
+/* الرسالة */
+function showSecret(){
+    const secret=document.getElementById("secret");
+    secret.style.display=
+    secret.style.display==="block"?"none":"block";
+}
+/* القلب */
+function showLove(){
+    document.getElementById("loveMessage").classList.toggle("show");
+}
+</script>
+</body>
+</html>
