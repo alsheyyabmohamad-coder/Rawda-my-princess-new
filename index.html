@@ -196,6 +196,11 @@ section{
 .music-icon{
     font-size:55px;
     margin-bottom:20px;
+    animation:musicPulse 2s infinite;
+}
+@keyframes musicPulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.12)}
 }
 .music-box h3{
     font-family:'Amiri',serif;
@@ -208,15 +213,25 @@ section{
 }
 .music-btn{
     margin-top:25px;
-    padding:13px 35px;
-    border:0;
+    padding:15px 38px;
+    border:1px solid #e99abb;
     border-radius:50px;
-    background:#bd6792;
+    background:linear-gradient(135deg,#bd6792,#743956);
     color:white;
     cursor:pointer;
     font-size:15px;
+    font-weight:600;
+    box-shadow:0 5px 25px #bd679244;
+    transition:.4s;
 }
-.music-btn:hover{background:#e99abb}
+.music-btn:hover{
+    background:linear-gradient(135deg,#e99abb,#bd6792);
+    box-shadow:0 0 30px #e99abb66;
+    transform:translateY(-3px) scale(1.04);
+}
+.music-btn:active{
+    transform:scale(.96);
+}
 .music-status{
     color:#d9bd82;
     margin-top:15px;
@@ -291,7 +306,11 @@ section{
     cursor:pointer;
     transition:.3s;
 }
-.option:hover{background:#bd6792}
+.option:hover{
+    background:#bd6792;
+    border-color:#e99abb;
+    transform:translateY(-2px);
+}
 .answer{
     display:none;
     color:#e99abb;
@@ -310,6 +329,11 @@ section{
     color:white;
     border-radius:50px;
     cursor:pointer;
+    transition:.3s;
+}
+.secret-btn:hover{
+    background:#d9bd82;
+    color:#09080e;
 }
 .secret{
     display:none;
@@ -411,8 +435,8 @@ section{
 <div class="hero-content">
 <div class="mini">A LITTLE SURPRISE FOR YOU</div>
 <h1><span>R</span>awda</h1>
-<p>يا روضة، شو هالحلا؟ ❤️</p>
-<p class="sub">عام كامل من يوم ما عرفتك</p>
+<p>روضة ❤️</p>
+<p class="sub">هاي أغنيتنا، وهاي حكايتنا.</p>
 <a href="#anniversary" class="start-btn">
 يلا افتحي المفاجأة ✨
 </a>
@@ -449,22 +473,15 @@ section{
 <section id="music-section">
 <div class="container">
 <div class="tag">02 — OUR SONG</div>
-<h2 class="title">أغنيتنا اللي إلها حكاية 🎵</h2>
-<p class="description">
-مش كل أغنية بتكون مجرد لحن وكلمات،
-في أغاني بتصير مرتبطة بأشخاص وذكريات،
-وهاي الأغنية بالذات إلها مكانها وحكايتها بيني وبينكِ.
-</p>
+<h2 class="title">أغنيتنا 🎵</h2>
 <div class="music-box">
 <div class="music-icon">🎵</div>
 <h3>تاريخ ميلادي</h3>
-<p>كاظم الساهر — أغنيتنا ❤️</p>
+<p>كاظم الساهر — هاي أغنيتنا ❤️</p>
 <button class="music-btn" onclick="playMusic()" id="musicButton">
 ▶ شغّلي أغنيتنا
 </button>
-<div class="music-status" id="musicStatus">
-إلنا فيها ذكرى غير عن كل الأغاني 🎧
-</div>
+<div class="music-status" id="musicStatus"></div>
 <audio id="music" preload="metadata">
 <source src="كاظم الساهر - تاريخ ميلادي ( ألبوم مع الحب ).mp3" type="audio/mpeg">
 </audio>
@@ -535,18 +552,18 @@ section{
 <!-- السؤال الشعري -->
 <section>
 <div class="container">
-<div class="tag">05 — A LITTLE SURPRISE</div>
-<h2 class="title">اختاري إلك بيتين شعر ❤️</h2>
+<div class="tag">05 — WORDS OF BEAUTY</div>
+<h2 class="title">بشو بدنا نتغزّل اليوم؟ ❤️</h2>
 <p class="description">
-كل اختيار إله كلام حلو، بس اختاري اللي بتحبيه.
+لكلّ تفصيلٍ فيكِ قصيدة، ولكلّ قصيدةٍ حكاية... اختاري ما تشائين.
 </p>
 <div class="question">
-<h3>أي قصيدة بتحبي تكون إلك؟</h3>
+<h3>بأيّ شيءٍ نبدأ قصيدتنا؟</h3>
 <div class="options">
-<button class="option" onclick="answer(1)">العينين 🤎</button>
-<button class="option" onclick="answer(2)">الضحكة ❤️</button>
-<button class="option" onclick="answer(3)">الروح ✨</button>
-<button class="option" onclick="answer(4)">الجمال 🌷</button>
+<button class="option" onclick="answer(1)">عيناكِ 🤎</button>
+<button class="option" onclick="answer(2)">ضحكتكِ ❤️</button>
+<button class="option" onclick="answer(3)">روحكِ ✨</button>
+<button class="option" onclick="answer(4)">جمالكِ 🌷</button>
 </div>
 <div class="answer" id="answer"></div>
 </div>
@@ -564,21 +581,15 @@ section{
 افتحي الرسالة ❤️
 </button>
 <div class="secret" id="secret">
-يا روضة ❤️
+روضة، حبيبة قلبي وعمري وأيامي، إنتِ يا أحلى بنت بهالكون، البنت اللي اختارها قلبي واكتفى فيها.
 <br><br>
-مش عارف من وين أبلّش، بس عنجد مش مستوعب إنه صارلنا سنة من أول ما حكينا.
+هي مرت سنة يا عمري على أول شات بينا، بتعرفي؟
+شكراً إلك، هاي كانت أحلى سنة بحياتي والله.
+عرفت فيها إنه في بنات زي اللي منتخيلهم بأحلامنا، جيتيني إنتِ، وحبيتك وحبيت كل التفاصيل اللي فيكي؛ شخصيتك، روحك، حنيتك، قلبك الكبير، كلشي كلشي والله.
 <br><br>
-سنة كاملة! 😂❤️
+إنتِ مرتي المستقبلية، ديري بالك، وأم ولادي كمان، بس هو اصبريلك كمان أربع سنين خمسة، يعني هيك شوي. 😂❤️
 <br><br>
-بدي أحكيلك إنه معرفتي فيكي كانت من الأشياء الحلوة اللي صارت معي، وإنه في تفاصيل صغيرة منك بتضل عالقة بالبال، حتى لو كانت مجرد كلمة أو ضحكة أو حكي عادي.
-<br><br>
-وبعرف إنه مهما كتبت هون مش رح أقدر أوصف كل اللي بدي أحكيه، بس حبيت أعملك هالموقع عشان يكون عندك إشي مختلف تتذكري فيه هاليوم.
-<br><br>
-بتمنالك سنة كلها فرح ونجاح وراحة بال، وتحققي فيها كل إشي بتتمنيه.
-<br><br>
-وضلّي زي ما إنتِ، بنفس روحك الحلوة وضحكتك اللي إلها حكاية لحالها.
-<br><br>
-كل سنة وإنتِ بخير يا روضة، وإن شاء الله تكون هاي مجرد أول ذكرى من ذكريات حلوة كثير جاية.
+الله يخليلي ياكي يا روضة، وما يحرمني منك، وتضلي منوّرة حياتي يا حياتي إنتِ.
 <br><br>
 محمد ❤️
 </div>
@@ -663,10 +674,46 @@ setInterval(updateCounter,60000);
 function answer(choice){
     const box=document.getElementById("answer");
     const poems={
-        1:"عيناكِ مثلُ الليلِ في هدوئهِ 🤎<br>وفيهما من سحرِ الجمالِ حكايةُ<br><br>إن مرَّ طيفُكِ في خيالي لحظةً<br>عادتْ لعيني من عيونكِ روايةُ",
-        2:"يا صاحبةَ الضحكةِ اللي ما إلها مثيل ❤️<br>ضحكتكِ بتخلّي أبسطَ أيامي عيد<br><br>لو كان للفرحِ عنوانٌ أدوّر عليه<br>بلاقيه بضحكتكِ من بعيد",
-        3:"في روحكِ الحلوةِ أشياءٌ ما بتنحكى ✨<br>وفي طيبتكِ معنى الجمالِ الحقيقي<br><br>ما كلُّ حلوٍ يلفتُ القلبَ نظرةً<br>بعضُ القلوبِ جمالُها شيءٌ عميقُ",
-        4:"يا روضةُ، الجمالُ أمامَ حسنكِ حائرُ 🌷<br>والشعرُ مهما قالَ يبقى قاصرُ<br><br>ما بينَ وجهكِ واللطافةِ قصةٌ<br>حتى الكلامُ أمامَ وصفكِ خاسرُ"
+        1:`
+        رجلٌ وما استسلمْتُ قَبْلُ لفارسٍ،<br>
+        مالي أمامَ عيونِها مستسلِمُ؟!<br><br>
+        أأعودُ منتصِراً بكلِّ معاركي،<br>
+        وأمامَ عَيْنيها البريئةِ أُهْزَمُ؟!<br><br>
+        أنا شاعرٌ ما أسعفتْهُ حروفُهُ،<br>
+        الحبُّ من لغةِ المشاعرِ أعظمُ<br><br>
+        لي ألفُ بيتٍ بالفصيحِ أجدْتُها،<br>
+        لكنَّني في حبِّها أتلعثمُ!
+        `,
+        2:`
+        يا ضحكةً سكنتْ فؤادي بعدما،<br>
+        طالَ المسيرُ وأتعبتْني الأيّامُ<br><br>
+        إن أقبلتْ أزهرتْ حقولُ خواطري،<br>
+        وتفتّحتْ من فرحتي الأحلامُ<br><br>
+        ما كنتُ أعرفُ أنَّ للضحكاتِ في،<br>
+        قلبِ المحبِّ قصائدًا تُستلهَمُ<br><br>
+        حتى رأيتُكِ، فاستحالَ تجهُّمي،<br>
+        نورًا، وصارَ الصمتُ فيكِ يُترجَمُ
+        `,
+        3:`
+        يا طيبَ روحٍ في الزمانِ نادرةٍ،<br>
+        يا زهرةً في روضةِ الآمالِ<br><br>
+        فيكِ الصفاءُ وفيكِ لطفٌ لم أجدْ،<br>
+        مثلاً لهُ في سائرِ الأحوالِ<br><br>
+        إن كانَ حسنُ الوجهِ يأسرُ ناظرًا،<br>
+        فحسنُ روحكِ يأسرُ الأوصالِ<br><br>
+        ما قيمةُ الحسنِ الذي لا روحَ فيهِ،<br>
+        وأنتِ جمعتِ محاسنَ الخصالِ
+        `,
+        4:`
+        يا روضةً فاقَ الجمالُ جمالَها،<br>
+        وتحيّرتْ في وصفِها الأشعارُ<br><br>
+        إن مرَّ طيفُكِ في الخيالِ تبسّمتْ،<br>
+        حتى كأنَّ بوجهِها الأزهارُ<br><br>
+        ما للقصائدِ إن أردتُ وصفَها،<br>
+        إلا السكوتُ فدونَ حسنكِ عارُ<br><br>
+        إن كانَ للحسنِ البديعِ حكايةٌ،<br>
+        فأنتِ أولُ سطرِها والدارُ
+        `
     };
     box.innerHTML=poems[choice];
     box.style.display="block";
