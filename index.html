@@ -45,6 +45,82 @@ body::before{
     from{opacity:.2}
     to{opacity:1}
 }
+/* TIME LOCK */
+body.locked{
+    overflow:hidden;
+}
+.lock-screen{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:
+        radial-gradient(circle at 50% 40%,#52213e55,transparent 50%),
+        #09080e;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+}
+.lock-content{
+    max-width:500px;
+    animation:appear 1.5s ease;
+}
+.lock-icon{
+    font-size:75px;
+    margin-bottom:25px;
+    animation:heartbeat 2s infinite;
+}
+.lock-content h1{
+    font-family:'Amiri',serif;
+    font-size:45px;
+    font-weight:400;
+    color:#e99abb;
+    margin-bottom:15px;
+}
+.lock-content p{
+    color:#aaa;
+    line-height:2.2;
+    font-size:14px;
+}
+.lock-date{
+    font-family:'Amiri',serif;
+    font-size:32px;
+    color:#d9bd82;
+    margin:25px 0;
+}
+.lock-countdown{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:25px;
+}
+.lock-time{
+    background:#ffffff0b;
+    border:1px solid #d9bd8233;
+    border-radius:15px;
+    padding:15px 12px;
+    min-width:75px;
+}
+.lock-time span{
+    display:block;
+    color:#e99abb;
+    font-size:25px;
+}
+.lock-time small{
+    color:#888;
+    font-size:11px;
+}
+.lock-footer{
+    margin-top:40px;
+    color:#d9bd82;
+    font-size:12px;
+    letter-spacing:2px;
+}
+body.locked nav,
+body.locked section{
+    visibility:hidden;
+}
 /* NAV */
 nav{
     position:fixed;
@@ -418,9 +494,56 @@ section{
     .secret{font-size:16px}
     .love-message{font-size:26px}
 }
+@media(max-width:450px){
+    .lock-countdown{gap:7px}
+    .lock-time{
+        min-width:65px;
+        padding:12px 7px;
+    }
+    .lock-content h1{font-size:36px}
+}
 </style>
 </head>
 <body>
+<!-- TIME LOCK -->
+<div class="lock-screen" id="lockScreen">
+    <div class="lock-content">
+        <div class="lock-icon">🔒</div>
+        <div class="tag">A SPECIAL SURPRISE FOR YOU</div>
+        <h1>لسّا شوي يا روضة ❤️</h1>
+        <p>
+            في مفاجأة صغيرة مستنيتك،
+            بس إلها موعد خاص...
+            <br>
+            وكل شيء حلو بستاهل نستناه.
+        </p>
+        <div class="lock-date">
+            01 / 01 / 2027
+        </div>
+        <p>المفاجأة بتفتح عند منتصف الليل بتوقيت هولندا 🇳🇱</p>
+        <div class="lock-countdown">
+            <div class="lock-time">
+                <span id="lockDays">00</span>
+                <small>يوم</small>
+            </div>
+            <div class="lock-time">
+                <span id="lockHours">00</span>
+                <small>ساعة</small>
+            </div>
+            <div class="lock-time">
+                <span id="lockMinutes">00</span>
+                <small>دقيقة</small>
+            </div>
+            <div class="lock-time">
+                <span id="lockSeconds">00</span>
+                <small>ثانية</small>
+            </div>
+        </div>
+        <div class="lock-footer">
+            MADE WITH LOVE — MOHAMMAD ❤️
+        </div>
+    </div>
+</div>
 <div class="stars" id="stars"></div>
 <nav>
 <a href="#start">البداية</a>
@@ -623,6 +746,39 @@ MADE BY MOHAMMAD
 </div>
 </section>
 <script>
+/* ==============================
+   TIME LOCK
+   01 JANUARY 2027
+   NETHERLANDS TIME
+============================== */
+const unlockDate = new Date("2026-12-31T23:00:00Z");
+document.body.classList.add("locked");
+function updateLock(){
+    const now = new Date();
+    const difference = unlockDate - now;
+    if(difference <= 0){
+        document.getElementById("lockScreen").style.display = "none";
+        document.body.classList.remove("locked");
+        clearInterval(lockInterval);
+        return;
+    }
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor(
+        (difference % 86400000) / 3600000
+    );
+    const minutes = Math.floor(
+        (difference % 3600000) / 60000
+    );
+    const seconds = Math.floor(
+        (difference % 60000) / 1000
+    );
+    document.getElementById("lockDays").innerText = days;
+    document.getElementById("lockHours").innerText = hours;
+    document.getElementById("lockMinutes").innerText = minutes;
+    document.getElementById("lockSeconds").innerText = seconds;
+}
+updateLock();
+const lockInterval = setInterval(updateLock,1000);
 /* النجوم */
 const stars=document.getElementById("stars");
 for(let i=0;i<100;i++){
