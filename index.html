@@ -60,11 +60,13 @@ body.locked{
     justify-content:center;
     align-items:center;
     text-align:center;
-    padding:25px;
+    padding:25px 18px;
+    overflow-y:auto;
 }
 .lock-content{
-    max-width:500px;
+    max-width:550px;
     width:100%;
+    padding:25px 0;
     animation:appear 1.5s ease;
 }
 .hourglass{
@@ -73,24 +75,88 @@ body.locked{
     display:inline-block;
     animation:hourglass 3s ease-in-out infinite;
     filter:drop-shadow(0 0 20px #d9bd8244);
-    cursor:pointer;
-    user-select:none;
 }
 @keyframes hourglass{
     0%,40%{transform:rotate(0deg)}
     50%,90%{transform:rotate(180deg)}
     100%{transform:rotate(360deg)}
 }
-.lock-message{
-    color:#e99abb;
+.lock-content h1{
     font-family:'Amiri',serif;
-    font-size:35px;
-    line-height:1.8;
-    margin-top:20px;
+    font-size:clamp(30px,7vw,43px);
+    font-weight:400;
+    color:#e99abb;
+    margin-bottom:25px;
+    line-height:1.7;
+}
+/* MESSAGE BOX ON LOCK SCREEN */
+.lock-message-box{
+    margin-top:25px;
+    padding:28px 20px;
+    background:linear-gradient(145deg,#251522aa,#100d16dd);
+    border:1px solid #d9bd8255;
+    border-radius:25px;
+}
+.lock-message-icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+.lock-message-box h2{
+    font-family:'Amiri',serif;
+    color:#e99abb;
+    font-size:29px;
+    margin-bottom:15px;
+}
+.lock-message-box p{
+    color:#aaa;
+    line-height:2;
+    font-size:14px;
+    margin-bottom:20px;
+}
+.lock-message-box textarea{
+    width:100%;
+    min-height:140px;
+    resize:vertical;
+    padding:16px;
+    background:#09080e;
+    border:1px solid #ffffff25;
+    border-radius:18px;
+    color:white;
+    font-family:'Cairo',sans-serif;
+    font-size:15px;
+    outline:none;
+    text-align:right;
+}
+.lock-message-box textarea:focus{
+    border-color:#e99abb;
+}
+.lock-message-box button{
+    width:100%;
+    margin-top:18px;
+    padding:15px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(135deg,#bd6792,#743956);
+    color:white;
+    font-family:'Cairo',sans-serif;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+.lock-message-box button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 25px #bd679255;
+}
+/* SECRET ADMIN ACCESS */
+.admin-trigger{
+    margin-top:25px;
+    color:#555;
+    font-size:12px;
+    cursor:pointer;
 }
 .admin-box{
     display:none;
-    margin-top:25px;
+    margin-top:15px;
     animation:appear .5s ease;
 }
 .admin-box input{
@@ -105,12 +171,23 @@ body.locked{
     outline:none;
     letter-spacing:5px;
 }
+.admin-box button{
+    display:block;
+    margin:12px auto;
+    padding:11px 30px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#bd6792,#743956);
+    border:none;
+    color:white;
+    cursor:pointer;
+}
 .admin-error{
     color:#e99abb;
     font-size:12px;
     margin-top:10px;
     display:none;
 }
+/* Hide main website while locked */
 body.locked nav,
 body.locked section{
     visibility:hidden;
@@ -366,7 +443,6 @@ section{
     line-height:2.4;
     font-family:'Amiri',serif;
     font-size:22px;
-    animation:appear .5s ease;
 }
 /* SECRET */
 .secret-btn{
@@ -393,60 +469,6 @@ section{
     font-size:17px;
     line-height:2.3;
     color:#eee;
-}
-/* MESSAGE */
-.message-section{
-    text-align:center;
-}
-.message-card{
-    margin-top:30px;
-    padding:35px 25px;
-    background:linear-gradient(145deg,#251522,#100d16);
-    border:1px solid #d9bd8255;
-    border-radius:25px;
-}
-.message-card textarea{
-    width:100%;
-    min-height:180px;
-    margin-top:25px;
-    padding:20px;
-    resize:vertical;
-    background:#09080e;
-    border:1px solid #ffffff25;
-    border-radius:15px;
-    color:white;
-    font-family:'Cairo',sans-serif;
-    font-size:15px;
-    line-height:2;
-    outline:none;
-}
-.message-card textarea:focus{
-    border-color:#e99abb;
-}
-.message-card textarea::placeholder{
-    color:#777;
-}
-.send-message-btn{
-    margin-top:20px;
-    padding:14px 35px;
-    border:0;
-    border-radius:50px;
-    background:linear-gradient(135deg,#bd6792,#743956);
-    color:white;
-    font-family:'Cairo',sans-serif;
-    font-size:15px;
-    cursor:pointer;
-    transition:.3s;
-}
-.send-message-btn:hover{
-    transform:translateY(-3px);
-    box-shadow:0 0 25px #bd679255;
-}
-.message-note{
-    color:#aaa;
-    font-size:13px;
-    line-height:2;
-    margin-top:12px;
 }
 /* HEART */
 .love-section{
@@ -520,7 +542,8 @@ section{
     .love-message{font-size:26px}
 }
 @media(max-width:450px){
-    .lock-message{font-size:30px}
+    .lock-content h1{font-size:32px}
+    .lock-message-box{padding:23px 15px}
 }
 </style>
 </head>
@@ -528,11 +551,28 @@ section{
 <!-- LOCK SCREEN -->
 <div class="lock-screen" id="lockScreen">
     <div class="lock-content">
-        <div class="hourglass" onclick="showAdmin()" aria-label="ساعة رملية">
-            ⏳
+        <div class="hourglass">⏳</div>
+        <h1>استني روضة، لسا ما صار الوقت ❤️</h1>
+        <!-- MESSAGE BOX -->
+        <div class="lock-message-box">
+            <div class="lock-message-icon">💌</div>
+            <h2>إلك مساحة خاصة يا روضة ❤️</h2>
+            <p>
+                إذا حابة تكتبيلي مسج من هون،
+                هاي المساحة إلك.
+                اكتبي اللي بخاطرك، وأنا رح توصلني رسالتك على واتساب.
+            </p>
+            <textarea
+                id="rawdaMessage"
+                placeholder="اكتبي رسالتك هون يا روضة..."
+            ></textarea>
+            <button onclick="sendRawdaMessage()">
+                إرسال الرسالة إلى محمد ❤️
+            </button>
         </div>
-        <div class="lock-message">
-            استني يا روضة، لسا ما صار الوقت.
+        <!-- SECRET ADMIN ACCESS -->
+        <div class="admin-trigger" onclick="showAdmin()">
+            ·
         </div>
         <div class="admin-box" id="adminBox">
             <input
@@ -541,8 +581,10 @@ section{
                 placeholder="••••"
                 maxlength="4"
                 inputmode="numeric"
-                autocomplete="off"
             >
+            <button onclick="adminUnlock()">
+                دخول
+            </button>
             <div class="admin-error" id="adminError">
                 الرمز غير صحيح!
             </div>
@@ -550,14 +592,13 @@ section{
     </div>
 </div>
 <div class="stars" id="stars"></div>
+<!-- NAV -->
 <nav>
     <a href="#start">البداية</a>
     <a href="#anniversary">عامنا الأول</a>
     <a href="#music-section">أغنيتنا</a>
     <a href="#poem">إلك</a>
-    <a href="#moments">الساعة الرملية</a>
     <a href="#secret-section">رسالة إلك</a>
-    <a href="#message-section">رسالة لمحمد 💌</a>
 </nav>
 <!-- البداية -->
 <section class="hero" id="start">
@@ -607,12 +648,19 @@ section{
             <div class="music-icon">🎵</div>
             <h3>تاريخ ميلادي</h3>
             <p>كاظم الساهر — هاي أغنيتنا ❤️</p>
-            <button class="music-btn" onclick="playMusic()" id="musicButton">
+            <button
+                class="music-btn"
+                onclick="playMusic()"
+                id="musicButton"
+            >
                 ▶ شغّلي أغنيتنا
             </button>
             <div class="music-status" id="musicStatus"></div>
             <audio id="music" preload="metadata">
-                <source src="كاظم الساهر - تاريخ ميلادي ( ألبوم مع الحب ).mp3" type="audio/mpeg">
+                <source
+                    src="كاظم الساهر - تاريخ ميلادي ( ألبوم مع الحب ).mp3"
+                    type="audio/mpeg"
+                >
             </audio>
         </div>
     </div>
@@ -654,29 +702,10 @@ section{
         </div>
     </div>
 </section>
-<!-- الساعة الرملية -->
-<section id="moments">
-    <div class="container">
-        <div class="tag">04 — TIME FLIES</div>
-        <h2 class="title">بعض الحكايات لا يقيسها الوقت ⏳</h2>
-        <p class="description">
-            في أشياء أحلى من الأرقام...
-            وبعض اللحظات إلها موعدها الخاص.
-        </p>
-        <div class="anniversary-card">
-            <div class="hourglass">⏳</div>
-            <h3>دعينا نترك الوقت يفاجئنا</h3>
-            <p>
-                مش كل شيء لازم نعرف موعده...
-                أحياناً أجمل المفاجآت هي اللي بنستناها بدون ما نعرف متى.
-            </p>
-        </div>
-    </div>
-</section>
 <!-- السؤال الشعري -->
 <section>
     <div class="container">
-        <div class="tag">05 — WORDS OF BEAUTY</div>
+        <div class="tag">04 — WORDS OF BEAUTY</div>
         <h2 class="title">بشو بدنا نتغزّل اليوم؟ ❤️</h2>
         <p class="description">
             لكلّ تفصيلٍ فيكِ قصيدة، ولكلّ قصيدةٍ حكاية... اختاري ما تشائين.
@@ -696,7 +725,7 @@ section{
 <!-- الرسالة المخفية -->
 <section id="secret-section">
     <div class="container">
-        <div class="tag">06 — A LITTLE SECRET</div>
+        <div class="tag">05 — A LITTLE SECRET</div>
         <h2 class="title">في إشي بدي أحكيلك إياه...</h2>
         <p class="description">
             إذا وصلتي لهون، اضغطي وافتحي رسالتك.
@@ -716,35 +745,6 @@ section{
             الله يخليلي ياكي يا روضة، وما يحرمني منك، وتضلي منوّرة حياتي يا حياتي إنتِ.
             <br><br>
             محمد ❤️
-        </div>
-    </div>
-</section>
-<!-- رسالة روضة إلى محمد -->
-<section class="message-section" id="message-section">
-    <div class="container">
-        <div class="tag">07 — A MESSAGE FOR MOHAMMAD</div>
-        <h2 class="title">إلك مساحة خاصة يا روضة ❤️</h2>
-        <p class="description">
-            في حال حابة تكتبيلي مسج من هون،
-            هاي المساحة إلك.
-            <br>
-            اكتبي اللي بخاطرك، وأنا رح توصلني رسالتك على واتساب.
-        </p>
-        <div class="message-card">
-            <div style="font-size:45px">💌</div>
-            <h3 style="font-family:'Amiri';font-size:28px;color:#e99abb;margin-top:15px">
-                رسالة من روضة
-            </h3>
-            <textarea
-                id="rawdaMessage"
-                placeholder="اكتبي رسالتك هون يا روضة..."
-            ></textarea>
-            <button class="send-message-btn" onclick="sendRawdaMessage()">
-                إرسال الرسالة إلى محمد ❤️
-            </button>
-            <p class="message-note">
-                رسالتك رح تفتح في واتساب، وبعدها اضغطي إرسال.
-            </p>
         </div>
     </div>
 </section>
@@ -798,13 +798,10 @@ const lockInterval = setInterval(checkTime,1000);
 /* =========================
    SECRET ADMIN ACCESS
 ========================= */
-let adminClicks = 0;
 function showAdmin(){
-    adminClicks++;
-    if(adminClicks >= 5){
-        document.getElementById("adminBox").style.display="block";
-        document.getElementById("adminPassword").focus();
-    }
+    const box = document.getElementById("adminBox");
+    box.style.display = "block";
+    document.getElementById("adminPassword").focus();
 }
 function adminUnlock(){
     const password = document.getElementById("adminPassword").value;
@@ -812,22 +809,33 @@ function adminUnlock(){
     if(password === "9999"){
         unlockWebsite();
     }else{
-        error.style.display="block";
-        document.getElementById("adminPassword").value="";
+        error.style.display = "block";
     }
 }
-// فتح تلقائي بعد إدخال أربعة أرقام
-const adminInput = document.getElementById("adminPassword");
-adminInput.addEventListener("input",function(){
-    if(this.value.length === 4){
-        adminUnlock();
-    }
-});
-adminInput.addEventListener("keydown",function(e){
+document.getElementById("adminPassword").addEventListener("keydown",function(e){
     if(e.key === "Enter"){
         adminUnlock();
     }
 });
+/* =========================
+   WHATSAPP MESSAGE
+========================= */
+function sendRawdaMessage(){
+    const message = document
+        .getElementById("rawdaMessage")
+        .value.trim();
+    if(!message){
+        alert("اكتبي رسالتك أولاً ❤️");
+        return;
+    }
+    const phone = "962797303700";
+    const text = encodeURIComponent(
+        "رسالة من روضة ❤️\n\n" + message
+    );
+    const whatsappURL =
+        "https://wa.me/" + phone + "?text=" + text;
+    window.open(whatsappURL,"_blank");
+}
 /* =========================
    STARS
 ========================= */
@@ -921,21 +929,6 @@ function showSecret(){
     const secret = document.getElementById("secret");
     secret.style.display =
         secret.style.display === "block" ? "none" : "block";
-}
-/* =========================
-   WHATSAPP MESSAGE
-========================= */
-function sendRawdaMessage(){
-    const message = document.getElementById("rawdaMessage").value.trim();
-    if(message === ""){
-        alert("اكتبي رسالتك أولاً يا روضة ❤️");
-        return;
-    }
-    const phone = "962797303700";
-    const text = "رسالة من روضة ❤️\n\n" + message;
-    const whatsappURL =
-        "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
-    window.open(whatsappURL,"_blank");
 }
 /* =========================
    HEART
