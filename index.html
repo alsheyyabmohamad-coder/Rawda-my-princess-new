@@ -45,7 +45,9 @@ body::before{
     from{opacity:.2}
     to{opacity:1}
 }
-/* TIME LOCK */
+/* =========================
+   LOCK SCREEN
+========================= */
 body.locked{
     overflow:hidden;
 }
@@ -64,12 +66,20 @@ body.locked{
 }
 .lock-content{
     max-width:500px;
+    width:100%;
     animation:appear 1.5s ease;
 }
-.lock-icon{
-    font-size:75px;
+.hourglass{
+    font-size:85px;
     margin-bottom:25px;
-    animation:heartbeat 2s infinite;
+    display:inline-block;
+    animation:hourglass 3s ease-in-out infinite;
+    filter:drop-shadow(0 0 20px #d9bd8244);
+}
+@keyframes hourglass{
+    0%,40%{transform:rotate(0deg)}
+    50%,90%{transform:rotate(180deg)}
+    100%{transform:rotate(360deg)}
 }
 .lock-content h1{
     font-family:'Amiri',serif;
@@ -85,37 +95,58 @@ body.locked{
 }
 .lock-date{
     font-family:'Amiri',serif;
-    font-size:32px;
+    font-size:30px;
     color:#d9bd82;
     margin:25px 0;
-}
-.lock-countdown{
-    display:flex;
-    justify-content:center;
-    gap:12px;
-    margin-top:25px;
-}
-.lock-time{
-    background:#ffffff0b;
-    border:1px solid #d9bd8233;
-    border-radius:15px;
-    padding:15px 12px;
-    min-width:75px;
-}
-.lock-time span{
-    display:block;
-    color:#e99abb;
-    font-size:25px;
-}
-.lock-time small{
-    color:#888;
-    font-size:11px;
 }
 .lock-footer{
     margin-top:40px;
     color:#d9bd82;
     font-size:12px;
     letter-spacing:2px;
+}
+.lock-hint{
+    margin-top:25px;
+    color:#555;
+    font-size:11px;
+    cursor:pointer;
+    transition:.3s;
+}
+.lock-hint:hover{
+    color:#d9bd82;
+}
+.admin-box{
+    display:none;
+    margin-top:20px;
+    animation:appear .5s ease;
+}
+.admin-box input{
+    width:160px;
+    padding:13px;
+    border-radius:12px;
+    background:#ffffff0b;
+    border:1px solid #d9bd8255;
+    color:white;
+    text-align:center;
+    font-size:18px;
+    outline:none;
+    letter-spacing:5px;
+}
+.admin-box button{
+    display:block;
+    margin:12px auto;
+    padding:11px 30px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#bd6792,#743956);
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+.admin-error{
+    color:#e99abb;
+    font-size:12px;
+    margin-top:10px;
+    display:none;
 }
 body.locked nav,
 body.locked section{
@@ -495,52 +526,52 @@ section{
     .love-message{font-size:26px}
 }
 @media(max-width:450px){
-    .lock-countdown{gap:7px}
-    .lock-time{
-        min-width:65px;
-        padding:12px 7px;
-    }
     .lock-content h1{font-size:36px}
 }
 </style>
 </head>
 <body>
-<!-- TIME LOCK -->
+<!-- LOCK SCREEN -->
 <div class="lock-screen" id="lockScreen">
     <div class="lock-content">
-        <div class="lock-icon">🔒</div>
+        <div class="hourglass">⏳</div>
         <div class="tag">A SPECIAL SURPRISE FOR YOU</div>
-        <h1>لسّا شوي يا روضة ❤️</h1>
+        <h1>كل شيء بوقته الحلو يا روضة ❤️</h1>
         <p>
-            في مفاجأة صغيرة مستنيتك،
-            بس إلها موعد خاص...
+            في حكاية صغيرة مستنيتك...
             <br>
-            وكل شيء حلو بستاهل نستناه.
+            وفي أشياء حلوة ما بتنحكى،
+            بتنترك لوقتها.
+            <br>
+            خلي الوقت يحكي عن الباقي.
         </p>
         <div class="lock-date">
             01 / 01 / 2027
         </div>
-        <p>المفاجأة بتفتح عند منتصف الليل بتوقيت هولندا 🇳🇱</p>
-        <div class="lock-countdown">
-            <div class="lock-time">
-                <span id="lockDays">00</span>
-                <small>يوم</small>
-            </div>
-            <div class="lock-time">
-                <span id="lockHours">00</span>
-                <small>ساعة</small>
-            </div>
-            <div class="lock-time">
-                <span id="lockMinutes">00</span>
-                <small>دقيقة</small>
-            </div>
-            <div class="lock-time">
-                <span id="lockSeconds">00</span>
-                <small>ثانية</small>
-            </div>
-        </div>
+        <p>
+            A LITTLE SURPRISE IS WAITING FOR YOU ✨
+        </p>
         <div class="lock-footer">
             MADE WITH LOVE — MOHAMMAD ❤️
+        </div>
+        <!-- الدخول السري -->
+        <div class="lock-hint" onclick="showAdmin()">
+            .
+        </div>
+        <div class="admin-box" id="adminBox">
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="••••"
+                maxlength="4"
+                inputmode="numeric"
+            >
+            <button onclick="adminUnlock()">
+                دخول
+            </button>
+            <div class="admin-error" id="adminError">
+                الرمز غير صحيح!
+            </div>
         </div>
     </div>
 </div>
@@ -611,39 +642,39 @@ section{
 </div>
 </div>
 </section>
-<!-- القصيدة -->
+<!-- القصيدة الجديدة -->
 <section id="poem">
 <div class="container">
 <div class="tag">03 — JUST FOR YOU</div>
-<h2 class="title">طيب اسمعي هالكم بيت ❤️</h2>
+<h2 class="title">إلى روضة... ❤️</h2>
 <p class="description">
-حاولت أوصفك بالكلام، بس شكله الموضوع أصعب مما توقعت.
+بعض الأسماء لا تمرّ على القلب مروراً عابراً...
 </p>
 <div class="poem-box">
 <div class="poem">
-يا روضة، يا حلوة عيوني ونظراتي<br>
-يا أجمل صدفة مرّت بكلّ حياتي
+يا روضةَ القلبِ يا زهراً نُزيّنهُ،<br>
+بأجملِ الشعرِ والألحانِ والأثرِ
 <br><br>
-رجلٌ وما استسلمْتُ قَبْلُ لفارسٍ،<br>
-مالي أمامَ عيونِها مستسلِمُ؟!
+اسمُكِ إذا مرَّ في الأرجاءِ أسعدني،<br>
+كأنّهُ بشارةُ الأفراحِ والمطرِ
 <br><br>
-أأعودُ منتصِراً بكلِّ معاركي،<br>
-وأمامَ عَيْنيها البريئةِ أُهْزَمُ؟!
+يا روضةً أزهرتْ في العمرِ باسمةً،<br>
+وصارَ ذكركِ نوراً في مدى فكري
 <br><br>
-أنا شاعرٌ ما أسعفتْهُ حروفُهُ،<br>
-الحبُّ من لغةِ المشاعرِ أعظمُ
+في صوتِكِ العذبِ شيءٌ لا أُفسّرُهُ،<br>
+وفي حديثِكِ دفءٌ يملأُ صدري
 <br><br>
-لي ألفُ بيتٍ بالفصيحِ أجدْتُها،<br>
-لكنَّني في حبِّها أتلعثمُ!
+إن غبتِ يبقى صدى الأيامِ يذكرُني،<br>
+بأنّ أجملَ ما في العمرِ من قدري
 <br><br>
-والحلو فيكي مش بس عيونك وملامحك<br>
-حتى حكيك وضحكتك وكل تفاصيلك
+فاسمُكِ الشعرُ، والأبياتُ تحفظُهُ،<br>
+يا روضةَ الحسنِ يا عنوانَ مفخري
 <br><br>
-مرّت سنة، ولسّا الحكاية حلوة<br>
-ولسّا إلك مكانة بين كلّ حكاياتي
+وإن سألتِ عن الأسماءِ أجمعِها،<br>
+لقلتُ روضةُ أجملُها على البصرِ
 </div>
 <div class="poem-author">
-— من محمد لروضة ❤️
+— من محمد إلى روضة ❤️
 </div>
 </div>
 </div>
@@ -652,23 +683,18 @@ section{
 <section id="moments">
 <div class="container">
 <div class="tag">04 — TIME FLIES</div>
-<h2 class="title">قديش صارلنا؟ ⏳</h2>
+<h2 class="title">بعض الحكايات لا يقيسها الوقت ⏳</h2>
 <p class="description">
-من أول مرة حكينا لحد هسا...
+في أشياء أحلى من الأرقام...
+وبعض اللحظات إلها موعدها الخاص.
 </p>
-<div class="counter-box">
-<div class="counter-item">
-<div class="counter-number" id="days">0</div>
-<div class="counter-label">يوم</div>
-</div>
-<div class="counter-item">
-<div class="counter-number" id="hours">0</div>
-<div class="counter-label">ساعة</div>
-</div>
-<div class="counter-item">
-<div class="counter-number" id="minutes">0</div>
-<div class="counter-label">دقيقة</div>
-</div>
+<div class="anniversary-card">
+<div class="hourglass">⏳</div>
+<h3>دعينا نترك الوقت يفاجئنا</h3>
+<p>
+مش كل شيء لازم نعرف موعده...
+أحياناً أجمل المفاجآت هي اللي بنستناها بدون ما نعرف متى.
+</p>
 </div>
 </div>
 </section>
@@ -708,7 +734,7 @@ section{
 <br><br>
 هي مرت سنة يا عمري على أول شات بينا، بتعرفي؟
 شكراً إلك، هاي كانت أحلى سنة بحياتي والله.
-عرفت فيها إنه في بنات زي اللي منتخيلهم بأحلامنا، جيتيني إنتِ، وحبيتك وحبيت كل التفاصيل اللي فيكي؛ شخصيتك، روحك، حنيتك، قلبك الكبير، كلشي كلشي والله.
+عرفت فيها إنه في بنات زي اللي منتخيلهم بأحلامنا، جيتيني إنتِ، وحبيت كل التفاصيل اللي فيكي؛ شخصيتك، روحك، حنيتك، قلبك الكبير، كلشي كلشي والله.
 <br><br>
 إنتِ مرتي المستقبلية، ديري بالك، وأم ولادي كمان، بس هو اصبريلك كمان أربع سنين خمسة، يعني هيك شوي. 😂❤️
 <br><br>
@@ -746,39 +772,49 @@ MADE BY MOHAMMAD
 </div>
 </section>
 <script>
-/* ==============================
+/* =========================
    TIME LOCK
-   01 JANUARY 2027
-   NETHERLANDS TIME
-============================== */
+========================= */
+// 1 January 2027
+// 00:00 Netherlands time (UTC+1)
 const unlockDate = new Date("2026-12-31T23:00:00Z");
 document.body.classList.add("locked");
-function updateLock(){
-    const now = new Date();
-    const difference = unlockDate - now;
-    if(difference <= 0){
-        document.getElementById("lockScreen").style.display = "none";
-        document.body.classList.remove("locked");
-        clearInterval(lockInterval);
-        return;
-    }
-    const days = Math.floor(difference / 86400000);
-    const hours = Math.floor(
-        (difference % 86400000) / 3600000
-    );
-    const minutes = Math.floor(
-        (difference % 3600000) / 60000
-    );
-    const seconds = Math.floor(
-        (difference % 60000) / 1000
-    );
-    document.getElementById("lockDays").innerText = days;
-    document.getElementById("lockHours").innerText = hours;
-    document.getElementById("lockMinutes").innerText = minutes;
-    document.getElementById("lockSeconds").innerText = seconds;
+function unlockWebsite(){
+    document.getElementById("lockScreen").style.display="none";
+    document.body.classList.remove("locked");
 }
-updateLock();
-const lockInterval = setInterval(updateLock,1000);
+function checkTime(){
+    if(Date.now() >= unlockDate.getTime()){
+        unlockWebsite();
+    }
+}
+checkTime();
+const lockInterval=setInterval(()=>{
+    checkTime();
+},1000);
+/* =========================
+   SECRET ADMIN ACCESS
+========================= */
+function showAdmin(){
+    const box=document.getElementById("adminBox");
+    box.style.display="block";
+}
+function adminUnlock(){
+    const password=document.getElementById("adminPassword").value;
+    const error=document.getElementById("adminError");
+    if(password==="9999"){
+        unlockWebsite();
+        clearInterval(lockInterval);
+    }else{
+        error.style.display="block";
+    }
+}
+// Enter key support
+document.getElementById("adminPassword").addEventListener("keydown",function(e){
+    if(e.key==="Enter"){
+        adminUnlock();
+    }
+});
 /* النجوم */
 const stars=document.getElementById("stars");
 for(let i=0;i<100;i++){
@@ -811,7 +847,7 @@ document.getElementById("music").addEventListener("ended",()=>{
     document.getElementById("musicButton").innerHTML="▶ شغّلي أغنيتنا";
     document.getElementById("musicStatus").innerText="خلصت أغنيتنا 🎵";
 });
-/* العداد */
+/* العداد الأصلي */
 const firstDate=new Date("2025-12-31T00:00:00+03:00");
 function updateCounter(){
     const now=new Date();
@@ -846,7 +882,7 @@ function answer(choice){
         إن أقبلتْ أزهرتْ حقولُ خواطري،<br>
         وتفتّحتْ من فرحتي الأحلامُ<br><br>
         ما كنتُ أعرفُ أنَّ للضحكاتِ في،<br>
-        قلبِ المحبِّ قصائدًا تُستلهَمُ<br><br>
+        قلبِ المحبِّ قصائدًا تُستلهَمُ< br><br>
         حتى رأيتُكِ، فاستحالَ تجهُّمي،<br>
         نورًا، وصارَ الصمتُ فيكِ يُترجَمُ
         `,
