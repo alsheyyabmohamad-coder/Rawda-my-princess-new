@@ -3,9 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rawda ❤️</title>
+<title>MIDNIGHT — Rawda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap');
+:root{
+    --bg:#080711;
+    --pink:#ff77b7;
+    --purple:#9875ff;
+    --gold:#d9bd82;
+    --white:#fff;
+    --muted:#9995aa;
+}
 *{
     margin:0;
     padding:0;
@@ -14,7 +23,7 @@
 }
 html{scroll-behavior:smooth}
 body{
-    background:#09080e;
+    background:var(--bg);
     color:white;
     overflow-x:hidden;
 }
@@ -23,200 +32,144 @@ body::before{
     position:fixed;
     inset:0;
     background:
-    radial-gradient(circle at 15% 20%,#52213e55,transparent 35%),
-    radial-gradient(circle at 85% 80%,#25204e55,transparent 35%);
+    radial-gradient(ellipse at 15% 15%,#8d398b22,transparent 40%),
+    radial-gradient(ellipse at 85% 75%,#5643bb22,transparent 40%);
+    pointer-events:none;
     z-index:-2;
 }
-.stars{
+#particles{
     position:fixed;
     inset:0;
-    pointer-events:none;
     z-index:-1;
+    pointer-events:none;
 }
-.star{
+.particle{
     position:absolute;
     width:2px;
     height:2px;
-    background:white;
+    background:#fff;
     border-radius:50%;
-    animation:twinkle 3s infinite alternate;
+    animation:float 8s infinite ease-in-out;
 }
-@keyframes twinkle{
-    from{opacity:.2}
-    to{opacity:1}
+@keyframes float{
+    0%,100%{transform:translateY(0);opacity:.2}
+    50%{transform:translateY(-35px);opacity:1}
 }
-/* LOCK SCREEN */
-body.locked{
-    overflow:hidden;
-}
-.lock-screen{
+/* LOGIN */
+.login{
     position:fixed;
     inset:0;
     z-index:99999;
-    background:
-        radial-gradient(circle at 50% 40%,#52213e55,transparent 50%),
-        #09080e;
     display:flex;
-    justify-content:center;
     align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:#080711;
+    transition:1s;
+}
+.login.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+.login-card{
+    width:100%;
+    max-width:430px;
+    padding:45px 25px;
     text-align:center;
-    padding:25px 18px;
-    overflow-y:auto;
+    border:1px solid #ffffff18;
+    border-radius:30px;
+    background:linear-gradient(145deg,#211629dd,#100d1cdd);
+    box-shadow:0 0 80px #a34b9c18;
+    animation:appear 1.2s ease;
 }
-.lock-content{
-    max-width:550px;
-    width:100%;
-    padding:25px 0;
-    animation:appear 1.5s ease;
-}
-.hourglass{
-    font-size:85px;
-    margin-bottom:25px;
-    display:inline-block;
-    animation:hourglass 3s ease-in-out infinite;
-    filter:drop-shadow(0 0 20px #d9bd8244);
-}
-@keyframes hourglass{
-    0%,40%{transform:rotate(0deg)}
-    50%,90%{transform:rotate(180deg)}
-    100%{transform:rotate(360deg)}
-}
-.lock-content h1{
-    font-family:'Amiri',serif;
-    font-size:clamp(30px,7vw,43px);
-    font-weight:400;
-    color:#e99abb;
-    margin-bottom:25px;
-    line-height:1.7;
-}
-/* MESSAGE BOX ON LOCK SCREEN */
-.lock-message-box{
-    margin-top:25px;
-    padding:28px 20px;
-    background:linear-gradient(145deg,#251522aa,#100d16dd);
-    border:1px solid #d9bd8255;
-    border-radius:25px;
-}
-.lock-message-icon{
-    font-size:45px;
-    margin-bottom:15px;
-}
-.lock-message-box h2{
-    font-family:'Amiri',serif;
-    color:#e99abb;
-    font-size:29px;
-    margin-bottom:15px;
-}
-.lock-message-box p{
-    color:#aaa;
-    line-height:2;
-    font-size:14px;
+.login-symbol{
+    font-size:65px;
     margin-bottom:20px;
+    filter:drop-shadow(0 0 20px #ff77b7);
 }
-.lock-message-box textarea{
+.login-card .small{
+    font-size:10px;
+    letter-spacing:5px;
+    color:var(--gold);
+}
+.login-card h1{
+    font-family:'Amiri',serif;
+    font-size:42px;
+    color:var(--pink);
+    margin:15px 0;
+}
+.login-card p{
+    font-size:12px;
+    color:var(--muted);
+    line-height:2;
+    margin-bottom:25px;
+}
+.password{
     width:100%;
-    min-height:140px;
-    resize:vertical;
-    padding:16px;
-    background:#09080e;
+    padding:17px;
+    background:#ffffff08;
     border:1px solid #ffffff25;
-    border-radius:18px;
+    border-radius:15px;
     color:white;
-    font-family:'Cairo',sans-serif;
-    font-size:15px;
+    font-size:23px;
+    text-align:center;
+    letter-spacing:8px;
     outline:none;
-    text-align:right;
 }
-.lock-message-box textarea:focus{
-    border-color:#e99abb;
+.password:focus{
+    border-color:var(--pink);
+    box-shadow:0 0 20px #ff77b722;
 }
-.lock-message-box button{
+.enter{
     width:100%;
-    margin-top:18px;
     padding:15px;
-    border:none;
-    border-radius:40px;
-    background:linear-gradient(135deg,#bd6792,#743956);
+    margin-top:15px;
+    border:0;
+    border-radius:15px;
     color:white;
-    font-family:'Cairo',sans-serif;
-    font-size:16px;
+    background:linear-gradient(120deg,#a34b9c,#6548b8);
+    font-weight:bold;
     cursor:pointer;
     transition:.3s;
 }
-.lock-message-box button:hover{
+.enter:hover{
     transform:translateY(-3px);
-    box-shadow:0 0 25px #bd679255;
+    box-shadow:0 10px 30px #a34b9c55;
 }
-/* SECRET ADMIN ACCESS */
-.admin-trigger{
-    margin-top:25px;
-    color:#555;
-    font-size:12px;
-    cursor:pointer;
-}
-.admin-box{
+.error{
     display:none;
     margin-top:15px;
-    animation:appear .5s ease;
-}
-.admin-box input{
-    width:160px;
-    padding:13px;
-    border-radius:12px;
-    background:#ffffff0b;
-    border:1px solid #d9bd8255;
-    color:white;
-    text-align:center;
-    font-size:18px;
-    outline:none;
-    letter-spacing:5px;
-}
-.admin-box button{
-    display:block;
-    margin:12px auto;
-    padding:11px 30px;
-    border-radius:30px;
-    background:linear-gradient(135deg,#bd6792,#743956);
-    border:none;
-    color:white;
-    cursor:pointer;
-}
-.admin-error{
-    color:#e99abb;
+    color:#ff8cae;
     font-size:12px;
-    margin-top:10px;
-    display:none;
-}
-/* Hide main website while locked */
-body.locked nav,
-body.locked section{
-    visibility:hidden;
 }
 /* NAV */
 nav{
     position:fixed;
-    top:0;
-    width:100%;
-    padding:17px 15px;
-    display:flex;
-    justify-content:center;
-    gap:25px;
-    background:#09080ee8;
-    backdrop-filter:blur(15px);
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
     z-index:1000;
-    border-bottom:1px solid #ffffff10;
+    display:flex;
+    gap:25px;
+    padding:13px 25px;
+    background:#171322bb;
+    backdrop-filter:blur(20px);
+    border:1px solid #ffffff15;
+    border-radius:50px;
+    white-space:nowrap;
 }
 nav a{
-    color:#aaa;
     text-decoration:none;
-    font-size:13px;
+    color:#aaa;
+    font-size:11px;
     transition:.3s;
 }
-nav a:hover{color:#e99abb}
+nav a:hover{color:var(--pink)}
 /* GENERAL */
 section{
-    min-height:85vh;
-    padding:100px 7%;
+    min-height:90vh;
+    padding:110px 7%;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -225,22 +178,28 @@ section{
     width:100%;
     max-width:950px;
 }
-.tag{
-    color:#d9bd82;
-    font-size:12px;
-    letter-spacing:3px;
-    margin-bottom:18px;
+.label{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:5px;
+    margin-bottom:20px;
 }
-.title{
+.heading{
     font-family:'Amiri',serif;
-    font-size:clamp(32px,6vw,47px);
+    font-size:clamp(38px,7vw,65px);
     font-weight:400;
-    margin-bottom:25px;
+    line-height:1.5;
 }
 .description{
-    color:#aaa;
-    line-height:2.2;
-    font-size:15px;
+    color:var(--muted);
+    line-height:2.5;
+    font-size:14px;
+    margin-top:15px;
+}
+.gradient{
+    background:linear-gradient(120deg,#ff77b7,#a68aff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 }
 /* HERO */
 .hero{
@@ -251,690 +210,741 @@ section{
     animation:appear 1.5s ease;
 }
 @keyframes appear{
-    from{opacity:0;transform:translateY(30px)}
+    from{opacity:0;transform:translateY(35px)}
     to{opacity:1;transform:translateY(0)}
 }
-.hero .mini{
-    color:#d9bd82;
-    letter-spacing:4px;
-    margin-bottom:25px;
-    font-size:12px;
+.hero .overline{
+    color:var(--gold);
+    letter-spacing:6px;
+    font-size:10px;
+    margin-bottom:30px;
 }
 .hero h1{
     font-family:'Amiri',serif;
-    font-size:clamp(80px,17vw,150px);
+    font-size:clamp(90px,19vw,175px);
+    line-height:1;
     font-weight:400;
+    background:linear-gradient(120deg,#fff,#ff8dc6,#9875ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 35px #ff77b733);
 }
-.hero h1 span{color:#e99abb}
-.hero p{
-    color:#ccc;
+.hero .arabic{
     font-family:'Amiri',serif;
-    font-size:24px;
-    margin-top:15px;
+    font-size:30px;
+    color:#eee;
+    margin-top:25px;
 }
-.hero .sub{
-    font-family:'Cairo',sans-serif;
-    font-size:12px;
+.hero .subtitle{
     color:#777;
+    font-size:12px;
+    margin-top:12px;
 }
-.start-btn{
+.cta{
     display:inline-block;
     margin-top:40px;
-    padding:14px 35px;
-    border:1px solid #bd6792;
+    padding:15px 40px;
     border-radius:50px;
+    border:1px solid #ff77b777;
     color:white;
     text-decoration:none;
     transition:.4s;
 }
-.start-btn:hover{
-    background:#bd6792;
-    box-shadow:0 0 25px #bd679255;
+.cta:hover{
+    background:#ff77b7;
+    box-shadow:0 0 35px #ff77b766;
 }
-/* ANNIVERSARY */
-.anniversary{text-align:center}
-.anniversary-card{
-    margin-top:35px;
-    padding:50px 25px;
-    background:linear-gradient(145deg,#ffffff0d,#ffffff02);
-    border:1px solid #d9bd8233;
-    border-radius:28px;
+/* STORY */
+.story-card{
+    margin-top:40px;
+    padding:40px 30px;
+    border:1px solid #ffffff16;
+    border-radius:25px;
+    background:linear-gradient(145deg,#ffffff0c,#ffffff02);
+    backdrop-filter:blur(15px);
+    text-align:center;
 }
-.anniversary-number{
+.story-number{
+    font-size:110px;
     font-family:'Amiri',serif;
-    font-size:100px;
-    color:#d9bd82;
+    background:linear-gradient(130deg,#ff77b7,#9875ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 }
-.anniversary-card h3{
+.story-card h3{
     font-family:'Amiri',serif;
     font-size:30px;
-    font-weight:400;
-    color:#e99abb;
+    color:var(--pink);
 }
-.anniversary-card p{
-    color:#aaa;
+.story-card p{
+    color:var(--muted);
+    line-height:2.5;
     margin-top:15px;
-    line-height:2.2;
 }
 /* DATE */
-.date-card{
-    margin-top:30px;
-    padding:35px;
+.date-box{
+    margin-top:25px;
+    padding:30px;
+    text-align:center;
+    border-radius:22px;
     background:#ffffff08;
     border:1px solid #ffffff15;
-    border-radius:25px;
-    text-align:center;
 }
-.date{
+.date-number{
     font-family:'Amiri',serif;
-    font-size:45px;
-    color:#e99abb;
-    margin:15px 0;
+    font-size:42px;
+    color:var(--gold);
+    margin:12px;
 }
 /* MUSIC */
-.music-box{
+.music-card{
     margin-top:35px;
-    padding:40px 20px;
-    text-align:center;
-    background:linear-gradient(135deg,#251522,#100d16);
+    padding:45px 25px;
     border:1px solid #ffffff15;
     border-radius:28px;
+    background:
+    radial-gradient(circle at top,#6b347e44,transparent 70%),
+    #151020;
+    text-align:center;
 }
-.music-icon{
-    font-size:55px;
-    margin-bottom:20px;
-    animation:musicPulse 2s infinite;
+.disc{
+    width:125px;
+    height:125px;
+    border-radius:50%;
+    margin:0 auto 25px;
+    background:
+    radial-gradient(circle,#171020 0 15%,#e99abb 16% 18%,#171020 19% 40%,#674b85 41% 43%,#171020 44%);
+    border:5px solid #ffffff20;
+    box-shadow:0 0 40px #b45eae44;
 }
-@keyframes musicPulse{
-    0%,100%{transform:scale(1)}
-    50%{transform:scale(1.12)}
+.disc.playing{
+    animation:rotate 5s linear infinite;
 }
-.music-box h3{
+@keyframes rotate{
+    to{transform:rotate(360deg)}
+}
+.music-card h3{
     font-family:'Amiri',serif;
     font-size:30px;
-    font-weight:400;
 }
-.music-box p{
-    color:#999;
+.music-card p{
+    color:var(--muted);
+    font-size:12px;
     margin-top:10px;
 }
-.music-btn{
+.music-button{
     margin-top:25px;
-    padding:15px 38px;
-    border:1px solid #e99abb;
-    border-radius:50px;
-    background:linear-gradient(135deg,#bd6792,#743956);
+    padding:14px 35px;
+    border:0;
+    border-radius:40px;
     color:white;
+    background:linear-gradient(120deg,#b35c9a,#7052b4);
     cursor:pointer;
-    font-size:15px;
-    font-weight:600;
-    box-shadow:0 5px 25px #bd679244;
-    transition:.4s;
-}
-.music-btn:hover{
-    background:linear-gradient(135deg,#e99abb,#bd6792);
-    box-shadow:0 0 30px #e99abb66;
-    transform:translateY(-3px) scale(1.04);
-}
-.music-btn:active{
-    transform:scale(.96);
 }
 .music-status{
-    color:#d9bd82;
     margin-top:15px;
+    color:var(--gold);
     font-size:12px;
 }
 /* POEM */
-.poem-box{
+.poem-card{
     margin-top:35px;
     padding:40px 25px;
-    background:#ffffff06;
-    border-right:2px solid #d9bd82;
-    border-radius:18px;
+    background:linear-gradient(145deg,#ffffff0a,#ffffff02);
+    border-right:2px solid var(--pink);
+    border-radius:20px;
 }
 .poem{
     font-family:'Amiri',serif;
-    font-size:24px;
+    font-size:25px;
     line-height:2.5;
     color:#eee;
 }
-.poem-author{
-    color:#d9bd82;
+.author{
     margin-top:25px;
-    font-size:13px;
+    color:var(--gold);
+    font-size:12px;
 }
-/* QUESTION */
-.question{
+/* INTERACTION */
+.interactive{
     margin-top:30px;
     padding:30px;
+    border-radius:25px;
     background:#ffffff08;
-    border:1px solid #ffffff12;
-    border-radius:22px;
+    border:1px solid #ffffff15;
 }
-.question h3{
+.interactive h3{
     font-family:'Amiri',serif;
-    font-size:25px;
-    font-weight:400;
+    font-size:27px;
     margin-bottom:20px;
 }
-.options{
+.choices{
     display:flex;
     flex-wrap:wrap;
     gap:10px;
 }
-.option{
-    padding:11px 20px;
-    border-radius:50px;
+.choice{
+    padding:12px 22px;
     border:1px solid #ffffff25;
     background:transparent;
     color:white;
-    cursor:pointer;
-    transition:.3s;
-}
-.option:hover{
-    background:#bd6792;
-    border-color:#e99abb;
-    transform:translateY(-2px);
-}
-.answer{
-    display:none;
-    color:#e99abb;
-    margin-top:20px;
-    line-height:2.4;
-    font-family:'Amiri',serif;
-    font-size:22px;
-}
-/* SECRET */
-.secret-btn{
-    margin-top:25px;
-    padding:14px 35px;
-    background:transparent;
-    border:1px solid #d9bd82;
-    color:white;
     border-radius:50px;
     cursor:pointer;
     transition:.3s;
 }
-.secret-btn:hover{
-    background:#d9bd82;
-    color:#09080e;
+.choice:hover{
+    background:#a34b9c;
+    border-color:var(--pink);
 }
-.secret{
+.result{
     display:none;
-    margin-top:30px;
-    padding:35px;
-    background:#bd679213;
-    border:1px solid #bd679233;
-    border-radius:22px;
-    font-size:17px;
-    line-height:2.3;
-    color:#eee;
-}
-/* HEART */
-.love-section{
-    min-height:60vh;
-    text-align:center;
-}
-.love-container{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-}
-.love-heart{
-    font-size:90px;
-    cursor:pointer;
-    animation:heartbeat 1.4s infinite;
-}
-@keyframes heartbeat{
-    0%,100%{transform:scale(1)}
-    50%{transform:scale(1.15)}
-}
-.love-message{
-    opacity:0;
-    transform:translateY(20px);
-    transition:.7s;
-    margin-top:30px;
-    color:#e99abb;
-    font-family:'Amiri',serif;
-    font-size:32px;
-}
-.love-message.show{
-    opacity:1;
-    transform:translateY(0);
-}
-/* FINAL */
-.final{
-    min-height:75vh;
-    text-align:center;
-}
-.final h2{
-    font-family:'Amiri',serif;
-    font-size:75px;
-    font-weight:400;
-    color:#e99abb;
-}
-.final .quote{
+    margin-top:25px;
     font-family:'Amiri',serif;
     font-size:23px;
-    color:#bbb;
-    margin-top:20px;
+    line-height:2.3;
+    color:var(--pink);
 }
-.final .signature{
-    margin-top:45px;
-    color:#d9bd82;
-    font-size:13px;
-    letter-spacing:2px;
+/* SECRET */
+.secret-button{
+    margin-top:30px;
+    padding:15px 35px;
+    background:transparent;
+    border:1px solid var(--gold);
+    border-radius:50px;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
 }
-/* MOBILE */
+.secret-button:hover{
+    background:var(--gold);
+    color:#080711;
+}
+.secret-content{
+    display:none;
+    margin-top:25px;
+    padding:30px;
+    border:1px solid #ff77b733;
+    background:#ff77b710;
+    border-radius:22px;
+    color:#eee;
+    font-size:14px;
+    line-height:2.6;
+}
+/* COUNTDOWN */
+.countdown-section{
+    text-align:center;
+    min-height:70vh;
+}
+.countdown-box{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+.time-unit{
+    width:105px;
+    padding:22px 10px;
+    border-radius:20px;
+    background:#ffffff09;
+    border:1px solid #ffffff18;
+}
+.time-unit strong{
+    display:block;
+    font-size:35px;
+    color:var(--pink);
+}
+.time-unit span{
+    color:#888;
+    font-size:11px;
+}
+/* WHATSAPP */
+.message-card{
+    margin-top:35px;
+    padding:35px 25px;
+    background:linear-gradient(145deg,#251629,#100d18);
+    border:1px solid #ff77b733;
+    border-radius:25px;
+}
+.message-card textarea{
+    width:100%;
+    min-height:150px;
+    padding:18px;
+    border:1px solid #ffffff20;
+    background:#080711;
+    border-radius:15px;
+    color:white;
+    resize:vertical;
+    outline:none;
+    font-size:14px;
+}
+.message-card textarea:focus{
+    border-color:var(--pink);
+}
+.send-button{
+    width:100%;
+    padding:16px;
+    margin-top:15px;
+    border:0;
+    border-radius:15px;
+    color:white;
+    font-weight:bold;
+    background:linear-gradient(120deg,#a34b9c,#6548b8);
+    cursor:pointer;
+}
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:65px 20px;
+    border-top:1px solid #ffffff10;
+}
+footer h2{
+    font-family:'Amiri',serif;
+    font-size:60px;
+    color:var(--pink);
+}
+footer p{
+    color:#777;
+    font-size:12px;
+    margin-top:15px;
+}
+footer .signature{
+    margin-top:30px;
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:10px;
+}
+/* RESPONSIVE */
 @media(max-width:600px){
     nav{
+        width:94%;
+        gap:18px;
         justify-content:flex-start;
         overflow-x:auto;
-        gap:20px;
-        white-space:nowrap;
     }
-    nav a{font-size:11px}
-    section{padding:90px 6%}
+    nav a{font-size:10px}
+    section{
+        padding:100px 6%;
+    }
     .poem{font-size:20px}
-    .date{font-size:35px}
-    .anniversary-number{font-size:75px}
-    .secret{font-size:16px}
-    .love-message{font-size:26px}
-}
-@media(max-width:450px){
-    .lock-content h1{font-size:32px}
-    .lock-message-box{padding:23px 15px}
+    .story-number{font-size:85px}
+    .time-unit{width:75px}
+    .time-unit strong{font-size:25px}
+    .heading{font-size:39px}
 }
 </style>
 </head>
 <body>
-<!-- LOCK SCREEN -->
-<div class="lock-screen" id="lockScreen">
-    <div class="lock-content">
-        <div class="hourglass">⏳</div>
-        <h1>استني روضة، لسا ما صار الوقت ❤️</h1>
-        <!-- MESSAGE BOX -->
-        <div class="lock-message-box">
-            <div class="lock-message-icon">💌</div>
-            <h2>إلك مساحة خاصة يا روضة ❤️</h2>
-            <p>
-                إذا حابة تكتبيلي مسج من هون،
-                هاي المساحة إلك.
-                اكتبي اللي بخاطرك، وأنا رح توصلني رسالتك على واتساب.
-            </p>
-            <textarea
-                id="rawdaMessage"
-                placeholder="اكتبي رسالتك هون يا روضة..."
-            ></textarea>
-            <button onclick="sendRawdaMessage()">
-                إرسال الرسالة إلى محمد ❤️
-            </button>
+<div id="particles"></div>
+<!-- LOGIN -->
+<div class="login" id="login">
+<div class="login-card">
+    <div class="login-symbol">✦</div>
+    <div class="small">A PRIVATE EXPERIENCE</div>
+    <h1>أهلاً روضة</h1>
+    <p>
+        في حكاية صغيرة مستنيتك تكتشفيها...
+        <br>
+        بس أولاً، بدنا نتأكد إنك صاحبة المكان.
+    </p>
+    <input
+        class="password"
+        id="password"
+        type="password"
+        value="090628"
+        maxlength="6"
+        inputmode="numeric"
+    >
+    <button class="enter" onclick="enterSite()">
+        افتحي عالمك ✨
+    </button>
+    <div class="error" id="error">
+        كلمة السر غير صحيحة.
+    </div>
+</div>
+</div>
+<!-- NAV -->
+<nav>
+    <a href="#home">البداية</a>
+    <a href="#story">حكايتنا</a>
+    <a href="#music">الأغنية</a>
+    <a href="#poetry">إلك</a>
+    <a href="#message">رسالتك</a>
+</nav>
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-content">
+    <div class="overline">AN EXPERIENCE MADE FOR ONE PERSON</div>
+    <h1>Rawda.</h1>
+    <div class="arabic">روضة ❤️</div>
+    <p class="subtitle">
+        بعض الحكايات تستحق أن تُروى بطريقة مختلفة.
+    </p>
+    <a href="#story" class="cta">
+        اكتشفي الحكاية ↓
+    </a>
+</div>
+</section>
+<!-- STORY -->
+<section id="story">
+<div class="container">
+    <div class="label">01 / THE BEGINNING</div>
+    <h2 class="heading">
+        من هون <span class="gradient">بدأت الحكاية.</span>
+    </h2>
+    <p class="description">
+        بتعرفي شو الغريب؟
+        قبل سنة من اليوم ما كنت بعرف إن محادثة عادية
+        ممكن تصير ذكرى إلها مكان خاص.
+        ما كان في تخطيط لكل هالتفاصيل،
+        بس الأيام جمعت بينا وصارت إلها حكاية.
+    </p>
+    <div class="story-card">
+        <div class="story-number">01</div>
+        <h3>عام من المعرفة ❤️</h3>
+        <p>
+            365 يوم من التفاصيل والحكي والضحك والذكريات.
+            <br>
+            ومبسوط إن 31 ديسمبر صار إله معنى مختلف.
+        </p>
+    </div>
+    <div class="date-box">
+        <div class="label">THE DAY WE MET</div>
+        <div class="date-number">31.12.2025</div>
+        <p class="description">أول يوم حكينا فيه.</p>
+    </div>
+</div>
+</section>
+<!-- COUNTDOWN -->
+<section class="countdown-section">
+<div class="container">
+    <div class="label">A NEW CHAPTER</div>
+    <h2 class="heading">
+        العد التنازلي <span class="gradient">لبكرا.</span>
+    </h2>
+    <p class="description">
+        في لحظات بنستناها، وهاي واحدة منها.
+    </p>
+    <div class="countdown-box">
+        <div class="time-unit">
+            <strong id="days">00</strong>
+            <span>يوم</span>
         </div>
-        <!-- SECRET ADMIN ACCESS -->
-        <div class="admin-trigger" onclick="showAdmin()">
-            ·
+        <div class="time-unit">
+            <strong id="hours">00</strong>
+            <span>ساعة</span>
         </div>
-        <div class="admin-box" id="adminBox">
-            <input
-                type="password"
-                id="adminPassword"
-                placeholder="••••"
-                maxlength="4"
-                inputmode="numeric"
-            >
-            <button onclick="adminUnlock()">
-                دخول
-            </button>
-            <div class="admin-error" id="adminError">
-                الرمز غير صحيح!
-            </div>
+        <div class="time-unit">
+            <strong id="minutes">00</strong>
+            <span>دقيقة</span>
+        </div>
+        <div class="time-unit">
+            <strong id="seconds">00</strong>
+            <span>ثانية</span>
         </div>
     </div>
 </div>
-<div class="stars" id="stars"></div>
-<!-- NAV -->
-<nav>
-    <a href="#start">البداية</a>
-    <a href="#anniversary">عامنا الأول</a>
-    <a href="#music-section">أغنيتنا</a>
-    <a href="#poem">إلك</a>
-    <a href="#secret-section">رسالة إلك</a>
-</nav>
-<!-- البداية -->
-<section class="hero" id="start">
-    <div class="hero-content">
-        <div class="mini">A LITTLE SURPRISE FOR YOU</div>
-        <h1><span>R</span>awda</h1>
-        <p>روضة ❤️</p>
-        <p class="sub">هاي أغنيتنا، وهاي حكايتنا.</p>
-        <a href="#anniversary" class="start-btn">
-            يلا افتحي المفاجأة ✨
-        </a>
-    </div>
 </section>
-<!-- الذكرى -->
-<section class="anniversary" id="anniversary">
-    <div class="container">
-        <div class="tag">01 — OUR STORY</div>
-        <h2 class="title">معقول صارلنا سنة؟ ❤️</h2>
-        <p class="description">
-            بتعرفي شو الغريب؟
-            إنه قبل سنة من هسا ما كنت بعرف إنك رح تصيري من الناس اللي إلهم مكانة حلوة عندي.
-            كانت مجرد بداية حكي، وما كنت متخيل إنه رح يمر عام كامل ونحتفل بهاليوم.
-        </p>
-        <div class="anniversary-card">
-            <div class="anniversary-number">01</div>
-            <h3>سنة على معرفتي فيكي</h3>
-            <p>
-                365 يوم مرّوا، وفيهم تفاصيل وذكريات وحكي كثير.
-                وبصراحة، مبسوط إنه صار عندي ذكرى حلوة زي هاي.
-            </p>
-        </div>
-        <div class="date-card">
-            <div class="tag">THE DAY IT STARTED</div>
-            <div class="date">31 / 12 / 2025</div>
-            <div class="description">
-                أول يوم حكينا فيه ❤️
-            </div>
-        </div>
-    </div>
-</section>
-<!-- الأغنية -->
-<section id="music-section">
-    <div class="container">
-        <div class="tag">02 — OUR SONG</div>
-        <h2 class="title">أغنيتنا 🎵</h2>
-        <div class="music-box">
-            <div class="music-icon">🎵</div>
-            <h3>تاريخ ميلادي</h3>
-            <p>كاظم الساهر — هاي أغنيتنا ❤️</p>
-            <button
-                class="music-btn"
-                onclick="playMusic()"
-                id="musicButton"
-            >
-                ▶ شغّلي أغنيتنا
-            </button>
-            <div class="music-status" id="musicStatus"></div>
-            <audio id="music" preload="metadata">
-                <source
-                    src="كاظم الساهر - تاريخ ميلادي ( ألبوم مع الحب ).mp3"
-                    type="audio/mpeg"
-                >
-            </audio>
-        </div>
-    </div>
-</section>
-<!-- القصيدة -->
-<section id="poem">
-    <div class="container">
-        <div class="tag">03 — JUST FOR YOU</div>
-        <h2 class="title">إلى روضة... ❤️</h2>
-        <p class="description">
-            بعض الأسماء لا تمرّ على القلب مروراً عابراً...
-        </p>
-        <div class="poem-box">
-            <div class="poem">
-                يا روضةَ القلبِ يا زهراً نُزيّنهُ،<br>
-                بأجملِ الشعرِ والألحانِ والأثرِ
-                <br><br>
-                اسمُكِ إذا مرَّ في الأرجاءِ أسعدني،<br>
-                كأنّهُ بشارةُ الأفراحِ والمطرِ
-                <br><br>
-                يا روضةً أزهرتْ في العمرِ باسمةً،<br>
-                وصارَ ذكركِ نوراً في مدى فكري
-                <br><br>
-                في صوتِكِ العذبِ شيءٌ لا أُفسّرُهُ،<br>
-                وفي حديثِكِ دفءٌ يملأُ صدري
-                <br><br>
-                إن غبتِ يبقى صدى الأيامِ يذكرُني،<br>
-                بأنّ أجملَ ما في العمرِ من قدري
-                <br><br>
-                فاسمُكِ الشعرُ، والأبياتُ تحفظُهُ،<br>
-                يا روضةَ الحسنِ يا عنوانَ مفخري
-                <br><br>
-                وإن سألتِ عن الأسماءِ أجمعِها،<br>
-                لقلتُ روضةُ أجملُها على البصرِ
-            </div>
-            <div class="poem-author">
-                — من محمد إلى روضة ❤️
-            </div>
-        </div>
-    </div>
-</section>
-<!-- السؤال الشعري -->
-<section>
-    <div class="container">
-        <div class="tag">04 — WORDS OF BEAUTY</div>
-        <h2 class="title">بشو بدنا نتغزّل اليوم؟ ❤️</h2>
-        <p class="description">
-            لكلّ تفصيلٍ فيكِ قصيدة، ولكلّ قصيدةٍ حكاية... اختاري ما تشائين.
-        </p>
-        <div class="question">
-            <h3>بأيّ شيءٍ نبدأ قصيدتنا؟</h3>
-            <div class="options">
-                <button class="option" onclick="answer(1)">عيناكِ 🤎</button>
-                <button class="option" onclick="answer(2)">ضحكتكِ ❤️</button>
-                <button class="option" onclick="answer(3)">روحكِ ✨</button>
-                <button class="option" onclick="answer(4)">جمالكِ 🌷</button>
-            </div>
-            <div class="answer" id="answer"></div>
-        </div>
-    </div>
-</section>
-<!-- الرسالة المخفية -->
-<section id="secret-section">
-    <div class="container">
-        <div class="tag">05 — A LITTLE SECRET</div>
-        <h2 class="title">في إشي بدي أحكيلك إياه...</h2>
-        <p class="description">
-            إذا وصلتي لهون، اضغطي وافتحي رسالتك.
-        </p>
-        <button class="secret-btn" onclick="showSecret()">
-            افتحي الرسالة ❤️
+<!-- MUSIC -->
+<section id="music">
+<div class="container">
+    <div class="label">02 / OUR SOUNDTRACK</div>
+    <h2 class="heading">
+        في أغنية <span class="gradient">بتذكرني فيكي.</span>
+    </h2>
+    <div class="music-card">
+        <div class="disc" id="disc"></div>
+        <h3>تاريخ ميلادي</h3>
+        <p>كاظم الساهر — أغنيتنا ❤️</p>
+        <button class="music-button" onclick="playMusic()" id="musicButton">
+            ▶ شغّلي الأغنية
         </button>
-        <div class="secret" id="secret">
-            روضة، حبيبة قلبي وعمري وأيامي، إنتِ يا أحلى بنت بهالكون، البنت اللي اختارها قلبي واكتفى فيها.
+        <div class="music-status" id="musicStatus"></div>
+        <audio id="music" preload="metadata">
+            <source
+                src="كاظم الساهر - تاريخ ميلادي ( ألبوم مع الحب ).mp3"
+                type="audio/mpeg"
+            >
+        </audio>
+    </div>
+</div>
+</section>
+<!-- POETRY -->
+<section id="poetry">
+<div class="container">
+    <div class="label">03 / WORDS FOR YOU</div>
+    <h2 class="heading">
+        إلى روضة، <span class="gradient">بالحروف.</span>
+    </h2>
+    <p class="description">
+        حاولت أكتبلك قصيدة تليق بالاسم.
+    </p>
+    <div class="poem-card">
+        <div class="poem">
+            يا روضةَ القلبِ يا زهراً نُزيّنهُ،
+            <br>
+            بأجملِ الشعرِ والألحانِ والأثرِ
             <br><br>
-            هي مرت سنة يا عمري على أول شات بينا، بتعرفي؟
-            شكراً إلك، هاي كانت أحلى سنة بحياتي والله.
-            عرفت فيها إنه في بنات زي اللي منتخيلهم بأحلامنا، جيتيني إنتِ، وحبيت كل التفاصيل اللي فيكي؛ شخصيتك، روحك، حنيتك، قلبك الكبير، كلشي كلشي والله.
+            اسمُكِ إذا مرَّ في الأرجاءِ أسعدني،
+            <br>
+            كأنّهُ بشارةُ الأفراحِ والمطرِ
             <br><br>
-            إنتِ مرتي المستقبلية، ديري بالك، وأم ولادي كمان، بس هو اصبريلك كمان أربع سنين خمسة، يعني هيك شوي. 😂❤️
+            يا روضةً أزهرتْ في العمرِ باسمةً،
+            <br>
+            وصارَ ذكركِ نوراً في مدى فكري
             <br><br>
-            الله يخليلي ياكي يا روضة، وما يحرمني منك، وتضلي منوّرة حياتي يا حياتي إنتِ.
+            في صوتِكِ العذبِ شيءٌ لا أفسّرهُ،
+            <br>
+            وفي حديثِكِ دفءٌ يملأُ صدري
             <br><br>
-            محمد ❤️
+            وإن سألتِ عن الأسماءِ أجمعِها،
+            <br>
+            لقلتُ روضةُ أجملُها على البصرِ
+        </div>
+        <div class="author">
+            — من محمد إلى روضة ❤️
         </div>
     </div>
+</div>
 </section>
-<!-- القلب -->
-<section class="love-section">
-    <div class="love-container">
-        <div class="tag">ONE LAST THING</div>
-        <div class="love-heart" onclick="showLove()">
-            ❤️
+<!-- INTERACTIVE -->
+<section>
+<div class="container">
+    <div class="label">04 / CHOOSE YOUR POEM</div>
+    <h2 class="heading">
+        خلينا نكتب <span class="gradient">قصيدة جديدة.</span>
+    </h2>
+    <p class="description">
+        اختاري التفصيل اللي بدك نبدأ فيه.
+    </p>
+    <div class="interactive">
+        <h3>شو أول إشي نوصفه؟</h3>
+        <div class="choices">
+            <button class="choice" onclick="answer(1)">عيونك 🤎</button>
+            <button class="choice" onclick="answer(2)">ضحكتك ❤️</button>
+            <button class="choice" onclick="answer(3)">روحك ✨</button>
+            <button class="choice" onclick="answer(4)">جمالك 🌷</button>
         </div>
-        <div class="love-message" id="loveMessage">
-            يا رب تضل أيامك كلها حلوة ❤️
-        </div>
+        <div class="result" id="result"></div>
     </div>
+</div>
 </section>
-<!-- النهاية -->
-<section class="final">
-    <div class="container">
-        <h2>Rawda ✦</h2>
-        <p class="quote">
-            سنة حلوة مرّت، وإن شاء الله الجاي أحلى ❤️
-        </p>
-        <div class="signature">
-            MADE BY MOHAMMAD
-        </div>
-        <p style="margin-top:50px;color:#555;font-size:11px">
-            31 DECEMBER 2026
-        </p>
+<!-- SECRET -->
+<section>
+<div class="container">
+    <div class="label">05 / SOMETHING PERSONAL</div>
+    <h2 class="heading">
+        في كلام <span class="gradient">ما انحكى.</span>
+    </h2>
+    <p class="description">
+        هاي مش قصيدة، ولا كلام مرتب.
+        بس رسالة من محمد إلك.
+    </p>
+    <button class="secret-button" onclick="showSecret()">
+        افتحي رسالتك ❤️
+    </button>
+    <div class="secret-content" id="secret">
+        روضة، حبيبة قلبي، مرت سنة على أول شات بينا.
+        <br><br>
+        بتعرفي؟ شكراً إلك، هاي كانت سنة فيها تفاصيل
+        كثير حلوة، عرفت فيها إنه في أشخاص
+        ممكن يتركوا أثر حلو بحياتنا بدون ما نكون
+        متوقعين من البداية.
+        <br><br>
+        حبيت شخصيتك، روحك، حنيتك، قلبك الكبير،
+        وكل التفاصيل الصغيرة اللي بتخليكي إنتِ.
+        <br><br>
+        الله يخليلي ياكي يا روضة،
+        وإن شاء الله السنة الجاية تكون أحلى،
+        ونضل نخلق ذكريات حلوة.
+        <br><br>
+        وبالنسبة لموضوع مرتي المستقبلية وأم ولادي...
+        لا تنسي إني حكيتلك من هسا،
+        بس اصبريلي شوي 😂❤️
+        <br><br>
+        محمد ❤️
     </div>
+</div>
 </section>
+<!-- WHATSAPP -->
+<section id="message">
+<div class="container">
+    <div class="label">06 / YOUR TURN</div>
+    <h2 class="heading">
+        هالمرة <span class="gradient">الدور إلك.</span>
+    </h2>
+    <p class="description">
+        بعد كل هالحكي، بدي أسمع منك إنتِ.
+        اكتبي اللي بخاطرك، أي إشي حابة تحكيه.
+    </p>
+    <div class="message-card">
+        <textarea
+            id="rawdaMessage"
+            placeholder="اكتبي رسالتك لمحمد هون... ❤️"
+        ></textarea>
+        <button class="send-button" onclick="sendMessage()">
+            ابعتي رسالتك لمحمد ❤️
+        </button>
+    </div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<h2>Rawda ✦</h2>
+<p>
+    بعض الأسماء بتصير حكاية.
+</p>
+<div class="signature">
+    MADE WITH LOVE — MOHAMMAD
+</div>
+<p style="margin-top:35px">
+    31 DECEMBER 2026
+</p>
+</footer>
 <script>
-/* =========================
-   TIME LOCK
-========================= */
-// 1 January 2027
-// 00:00 Netherlands time (UTC+1)
-const unlockDate = new Date("2026-12-31T23:00:00Z");
-document.body.classList.add("locked");
-function unlockWebsite(){
-    document.getElementById("lockScreen").style.display="none";
-    document.body.classList.remove("locked");
-    clearInterval(lockInterval);
-}
-function checkTime(){
-    if(Date.now() >= unlockDate.getTime()){
-        unlockWebsite();
-    }
-}
-checkTime();
-const lockInterval = setInterval(checkTime,1000);
-/* =========================
-   SECRET ADMIN ACCESS
-========================= */
-function showAdmin(){
-    const box = document.getElementById("adminBox");
-    box.style.display = "block";
-    document.getElementById("adminPassword").focus();
-}
-function adminUnlock(){
-    const password = document.getElementById("adminPassword").value;
-    const error = document.getElementById("adminError");
-    if(password === "9999"){
-        unlockWebsite();
+/* LOGIN */
+function enterSite(){
+    const password = document.getElementById("password").value;
+    if(password === "090628"){
+        document.getElementById("login").classList.add("hidden");
+        setTimeout(()=>{
+            document.getElementById("login").style.display="none";
+        },1000);
     }else{
-        error.style.display = "block";
+        document.getElementById("error").style.display="block";
     }
 }
-document.getElementById("adminPassword").addEventListener("keydown",function(e){
-    if(e.key === "Enter"){
-        adminUnlock();
+document.getElementById("password").addEventListener("keydown",function(e){
+    if(e.key==="Enter"){
+        enterSite();
     }
 });
-/* =========================
-   WHATSAPP MESSAGE
-========================= */
-function sendRawdaMessage(){
-    const message = document
-        .getElementById("rawdaMessage")
-        .value.trim();
+/* PARTICLES */
+const particles = document.getElementById("particles");
+for(let i=0;i<100;i++){
+    const p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"%";
+    p.style.top=Math.random()*100+"%";
+    p.style.animationDelay=Math.random()*8+"s";
+    p.style.animationDuration=(5+Math.random()*8)+"s";
+    particles.appendChild(p);
+}
+/* COUNTDOWN */
+/*
+   Jordan time:
+   31 December 2026 - 02:00 AM
+   UTC equivalent: 30 December 2026 - 23:00
+*/
+const targetDate = new Date("2026-12-30T23:00:00Z").getTime();
+function updateCountdown(){
+    const now=Date.now();
+    let difference=targetDate-now;
+    if(difference<=0){
+        difference=0;
+    }
+    const days=Math.floor(difference/(1000*60*60*24));
+    const hours=Math.floor((difference%(1000*60*60*24))/(1000*60*60));
+    const minutes=Math.floor((difference%(1000*60*60))/(1000*60));
+    const seconds=Math.floor((difference%(1000*60))/1000);
+    document.getElementById("days").innerText=String(days).padStart(2,"0");
+    document.getElementById("hours").innerText=String(hours).padStart(2,"0");
+    document.getElementById("minutes").innerText=String(minutes).padStart(2,"0");
+    document.getElementById("seconds").innerText=String(seconds).padStart(2,"0");
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+/* MUSIC */
+function playMusic(){
+    const music=document.getElementById("music");
+    const button=document.getElementById("musicButton");
+    const disc=document.getElementById("disc");
+    const status=document.getElementById("musicStatus");
+    if(music.paused){
+        music.play().then(()=>{
+            button.innerText="⏸ إيقاف الأغنية";
+            disc.classList.add("playing");
+            status.innerText="أغنيتنا شغّالة 🎵";
+        }).catch(()=>{
+            status.innerText="تأكدي من وجود ملف الأغنية بجانب الموقع.";
+        });
+    }else{
+        music.pause();
+        button.innerText="▶ شغّلي الأغنية";
+        disc.classList.remove("playing");
+        status.innerText="وقفنا الأغنية شوي ❤️";
+    }
+}
+document.getElementById("music").addEventListener("ended",()=>{
+    document.getElementById("musicButton").innerText="▶ شغّلي الأغنية";
+    document.getElementById("disc").classList.remove("playing");
+    document.getElementById("musicStatus").innerText="خلصت الأغنية ❤️";
+});
+/* POEMS */
+function answer(choice){
+    const result=document.getElementById("result");
+    const poems={
+        1:`
+        أأعودُ منتصراً بكلِّ معاركي،
+        <br>
+        وأمامَ عينيها البريئةِ أُهزمُ؟
+        <br><br>
+        لي ألفُ بيتٍ بالفصيحِ أجدتُها،
+        <br>
+        لكنني في حبّها أتلعثمُ!
+        `,
+        2:`
+        يا ضحكةً سكنتْ فؤادي بعدما،
+        <br>
+        طالَ المسيرُ وأتعبتْني الأيامُ.
+        <br><br>
+        إن أقبلتْ أزهرتْ حقولُ خواطري،
+        <br>
+        وتفتّحتْ من فرحتي الأحلامُ.
+        `,
+        3:`
+        يا طيبَ روحٍ في الزمانِ نادرةٍ،
+        <br>
+        يا زهرةً في روضةِ الآمالِ.
+        <br><br>
+        إن كان حسنُ الوجهِ يأسرُ ناظراً،
+        <br>
+        فحسنُ روحكِ يأسرُ الأوصالِ.
+        `,
+        4:`
+        يا روضةً فاقَ الجمالُ جمالَها،
+        <br>
+        وتحيّرتْ في وصفِها الأشعارُ.
+        <br><br>
+        إن كان للحسنِ البديعِ حكايةٌ،
+        <br>
+        فأنتِ أولُ سطرِها والدارُ.
+        `
+    };
+    result.innerHTML=poems[choice];
+    result.style.display="block";
+}
+/* SECRET */
+function showSecret(){
+    const secret=document.getElementById("secret");
+    secret.style.display=
+        secret.style.display==="block"?"none":"block";
+}
+/* WHATSAPP */
+function sendMessage(){
+    const message=document.getElementById("rawdaMessage").value.trim();
     if(!message){
         alert("اكتبي رسالتك أولاً ❤️");
         return;
     }
-    const phone = "962797303700";
-    const text = encodeURIComponent(
-        "رسالة من روضة ❤️\n\n" + message
+    const phone="962797303700";
+    const text=encodeURIComponent(
+        "رسالة من روضة ❤️\n\n"+message
     );
-    const whatsappURL =
-        "https://wa.me/" + phone + "?text=" + text;
-    window.open(whatsappURL,"_blank");
-}
-/* =========================
-   STARS
-========================= */
-const stars = document.getElementById("stars");
-for(let i=0;i<100;i++){
-    const star = document.createElement("div");
-    star.className = "star";
-    star.style.left = Math.random()*100+"%";
-    star.style.top = Math.random()*100+"%";
-    star.style.animationDelay = Math.random()*3+"s";
-    stars.appendChild(star);
-}
-/* =========================
-   MUSIC
-========================= */
-function playMusic(){
-    const music = document.getElementById("music");
-    const button = document.getElementById("musicButton");
-    const status = document.getElementById("musicStatus");
-    if(music.paused){
-        music.play().then(()=>{
-            button.innerHTML = "⏸ وقّفي الأغنية";
-            status.innerText = "أغنيتنا شغّالة 🎵";
-        }).catch(()=>{
-            status.innerText = "تأكدي إن ملف الأغنية موجود جنب الموقع.";
-        });
-    }else{
-        music.pause();
-        button.innerHTML = "▶ شغّلي أغنيتنا";
-        status.innerText = "وقفنا الأغنية شوي ❤️";
-    }
-}
-document.getElementById("music").addEventListener("ended",()=>{
-    document.getElementById("musicButton").innerHTML = "▶ شغّلي أغنيتنا";
-    document.getElementById("musicStatus").innerText = "خلصت أغنيتنا 🎵";
-});
-/* =========================
-   POEMS
-========================= */
-function answer(choice){
-    const box = document.getElementById("answer");
-    const poems = {
-        1:`
-        رجلٌ وما استسلمْتُ قَبْلُ لفارسٍ،<br>
-        مالي أمامَ عيونِها مستسلِمُ؟!<br><br>
-        أأعودُ منتصِراً بكلِّ معاركي،<br>
-        وأمامَ عَيْنيها البريئةِ أُهْزَمُ؟!<br><br>
-        أنا شاعرٌ ما أسعفتْهُ حروفُهُ،<br>
-        الحبُّ من لغةِ المشاعرِ أعظمُ<br><br>
-        لي ألفُ بيتٍ بالفصيحِ أجدْتُها،<br>
-        لكنَّني في حبِّها أتلعثمُ!
-        `,
-        2:`
-        يا ضحكةً سكنتْ فؤادي بعدما،<br>
-        طالَ المسيرُ وأتعبتْني الأيّامُ<br><br>
-        إن أقبلتْ أزهرتْ حقولُ خواطري،<br>
-        وتفتّحتْ من فرحتي الأحلامُ<br><br>
-        ما كنتُ أعرفُ أنَّ للضحكاتِ في،<br>
-        قلبِ المحبِّ قصائدًا تُستلهَمُ<br><br>
-        حتى رأيتُكِ، فاستحالَ تجهُّمي،<br>
-        نورًا، وصارَ الصمتُ فيكِ يُترجَمُ
-        `,
-        3:`
-        يا طيبَ روحٍ في الزمانِ نادرةٍ،<br>
-        يا زهرةً في روضةِ الآمالِ<br><br>
-        فيكِ الصفاءُ وفيكِ لطفٌ لم أجدْ،<br>
-        مثلاً لهُ في سائرِ الأحوالِ<br><br>
-        إن كانَ حسنُ الوجهِ يأسرُ ناظرًا،<br>
-        فحسنُ روحكِ يأسرُ الأوصالِ<br><br>
-        ما قيمةُ الحسنِ الذي لا روحَ فيهِ،<br>
-        وأنتِ جمعتِ محاسنَ الخصالِ
-        `,
-        4:`
-        يا روضةً فاقَ الجمالُ جمالَها،<br>
-        وتحيّرتْ في وصفِها الأشعارُ<br><br>
-        إن مرَّ طيفُكِ في الخيالِ تبسّمتْ،<br>
-        حتى كأنَّ بوجهِها الأزهارُ<br><br>
-        ما للقصائدِ إن أردتُ وصفَها،<br>
-        إلا السكوتُ فدونَ حسنكِ عارُ<br><br>
-        إن كانَ للحسنِ البديعِ حكايةٌ،<br>
-        فأنتِ أولُ سطرِها والدارُ
-        `
-    };
-    box.innerHTML = poems[choice];
-    box.style.display = "block";
-}
-/* =========================
-   SECRET MESSAGE
-========================= */
-function showSecret(){
-    const secret = document.getElementById("secret");
-    secret.style.display =
-        secret.style.display === "block" ? "none" : "block";
-}
-/* =========================
-   HEART
-========================= */
-function showLove(){
-    document.getElementById("loveMessage").classList.toggle("show");
+    window.open(
+        "https://wa.me/"+phone+"?text="+text,
+        "_blank"
+    );
 }
 </script>
 </body>
