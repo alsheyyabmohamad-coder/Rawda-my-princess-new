@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Rawda 👑</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #080910;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #44205b55, transparent 35%),
+        radial-gradient(circle at 80% 80%, #152b5c55, transparent 35%);
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* PASSWORD SCREEN */
+
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #080910;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lock-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid #bd91e955;
+    border-radius: 25px;
+    background: #151522;
+    box-shadow: 0 0 50px #a45be522;
+}
+
+.lock-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.lock-box h1 {
+    font-size: 26px;
+    margin-bottom: 12px;
+    color: #e8c7ff;
+}
+
+.lock-box p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.lock-box input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #a36acb;
+    background: #090a12;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 8px;
+    outline: none;
+}
+
+.lock-box button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #8d48b8, #d18bea);
+    color: white;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+#error {
+    color: #ff7777;
+    margin-top: 15px;
+    min-height: 25px;
+}
+
+/* MAIN PAGE */
+
+#mainPage {
+    display: none;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.crown {
+    font-size: 55px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+header h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    margin: 20px 0;
+    background: linear-gradient(90deg, #e7c6ff, #fff, #bd8be8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: #c5b9d2;
+    font-size: 17px;
+}
+
+.scroll {
+    margin-top: 55px;
+    color: #b68bdb;
+    animation: float 2s infinite;
+}
+
+/* SECTIONS */
+
+section {
+    width: min(900px, 90%);
+    margin: 40px auto;
+    padding: 35px 25px;
+    border: 1px solid #a77bc533;
+    border-radius: 22px;
+    background: #141420bb;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.section-title {
+    color: #e3baff;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.section-text {
+    color: #d4cbdc;
+    line-height: 2.2;
+    font-size: 17px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    direction: ltr;
+}
+
+.time-box {
+    min-width: 75px;
+    padding: 15px 10px;
+    background: #21182e;
+    border: 1px solid #a76acb66;
+    border-radius: 13px;
+}
+
+.time-box span {
+    display: block;
+    color: #e5baff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.time-box small {
+    color: #aaa;
+}
+
+/* POETRY */
+
+.poem {
+    font-family: 'Amiri', serif;
+    font-size: 25px;
+    line-height: 2.2;
+    color: #f0dafa;
+    margin: 20px 0;
+}
+
+.poem-line {
+    margin-bottom: 8px;
+}
+
+/* MUSIC */
+
+.music-box {
+    padding: 25px;
+    background: #21182e;
+    border-radius: 17px;
+    border: 1px solid #b88ad955;
+}
+
+.music-box h3 {
+    margin-bottom: 15px;
+    color: #e5c1ff;
+}
+
+.music-box audio {
+    width: 100%;
+}
+
+/* HEART */
+
+.heart {
+    font-size: 65px;
+    cursor: pointer;
+    display: inline-block;
+    transition: .3s;
+}
+
+.heart:hover {
+    transform: scale(1.2);
+}
+
+#heartMessage {
+    color: #e6baff;
+    margin-top: 15px;
+    min-height: 30px;
+}
+
+/* WHATSAPP */
+
+.whatsapp-box {
+    background: #11251d;
+    border: 1px solid #3b9d6b66;
+}
+
+.whatsapp-box textarea {
+    width: 100%;
+    min-height: 110px;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 12px;
+    background: #0b1711;
+    color: white;
+    border: 1px solid #3b9d6b;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.whatsapp-btn {
+    display: inline-block;
+    padding: 13px 30px;
+    background: #20a968;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 45px 15px;
+    color: #9989a5;
+    line-height: 2;
+}
+
+@media(max-width:500px) {
+    section {
+        padding: 28px 17px;
+    }
+
+    .poem {
+        font-size: 21px;
+    }
+
+    .time-box {
+        min-width: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- PASSWORD -->
+
+<div id="lockScreen">
+    <div class="lock-box">
+        <div class="lock-icon">👑</div>
+        <h1>أهلاً برنسس روضة</h1>
+        <p>هناك شيء صغير ينتظركِ في الداخل...</p>
+
+        <input
+            type="password"
+            id="passwordInput"
+            placeholder="••••••"
+            maxlength="6"
+            inputmode="numeric"
+        >
+
+        <button onclick="unlock()">دخول</button>
+        <div id="error"></div>
+    </div>
+</div>
+
+
+<!-- MAIN PAGE -->
+
+<div id="mainPage">
+
+<header>
+    <div class="crown">👑</div>
+
+    <h1>Princess Rawda</h1>
+
+    <p>بعض الأشخاص يجعلون للأيام معنى مختلفاً.</p>
+
+    <div class="scroll">↓ اكتشفي ما بالداخل ↓</div>
+</header>
+
+
+<!-- INTRO -->
+
+<section>
+    <h2 class="section-title">إلى روضة...</h2>
+
+    <p class="section-text">
+        ليست كل الحكايات تحتاج إلى بداية عظيمة،
+        أحياناً تبدأ برسالة عادية،
+        ثم تصبح ذكرى لا تشبه أي ذكرى أخرى.
+        <br><br>
+        وهنا مساحة صغيرة تحتفظ ببعض الكلمات
+        واللحظات التي تستحق أن تبقى.
+    </p>
+</section>
+
+
+<!-- COUNTDOWN -->
+
+<section>
+    <h2 class="section-title">موعد ذكرى تعارفنا</h2>
+
+    <p class="section-text">
+        إلى أن تعود هذه الذكرى من جديد...
+    </p>
+
+    <br>
+
+    <div class="countdown">
+        <div class="time-box">
+            <span id="days">0</span>
+            <small>يوم</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">0</span>
+            <small>ساعة</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">0</span>
+            <small>دقيقة</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">0</span>
+            <small>ثانية</small>
+        </div>
+    </div>
+</section>
+
+
+<!-- EYES POEM -->
+
+<section>
+    <h2 class="section-title">العينان البريئتان</h2>
+
+    <div class="poem">
+        <div class="poem-line">
+            رجلٌ وما استسلمتُ قبلَ لفارسٍ
+        </div>
+
+        <div class="poem-line">
+            ما لي أمامَ عينيها البريئةِ مستسلمُ
+        </div>
+
+        <div class="poem-line">
+            أأعودُ منتصراً في معركةٍ
+        </div>
+
+        <div class="poem-line">
+            وعيناها أمامي جيشٌ لا يُهزمُ؟
+        </div>
+    </div>
+</section>
+
+
+<!-- MUSIC -->
+
+<section>
+    <h2 class="section-title">على يديك يكون بدء حياتي</h2>
+
+    <div class="music-box">
+        <h3>🎵 أغنية لها مكانها</h3>
+
+        <p class="section-text">
+            بعض الأغاني لا تحتاج إلى تفسير...
+        </p>
+
+        <br>
+
+        <audio controls>
+            <source src="Kadim Al Sahir - Tareekho Meeladi - (320 Kbps).mp3" type="audio/mpeg">
+            متصفحك لا يدعم تشغيل الصوت.
+        </audio>
+    </div>
+</section>
+
+
+<!-- SECRET MESSAGE -->
+
+<section>
+    <h2 class="section-title">رسالة صغيرة</h2>
+
+    <p class="section-text">
+        قد لا تكون الكلمات دائماً كافية لوصف
+        قيمة بعض اللحظات،
+        لكن تبقى التفاصيل الصغيرة هي الأجمل:
+        حديث عابر، ضحكة، سؤال، أو حتى كلمة بسيطة
+        تأتي في وقتها.
+        <br><br>
+        أتمنى أن تبقى أيامك مليئة بالأشياء الجميلة
+        التي تستحقينها.
+    </p>
+</section>
+
+
+<!-- HEART -->
+
+<section>
+    <h2 class="section-title">اضغطي على القلب</h2>
+
+    <div class="heart" onclick="heartClick()">💜</div>
+
+    <p id="heartMessage"></p>
+</section>
+
+
+<!-- WHATSAPP AT THE END -->
+
+<section class="whatsapp-box">
+    <h2 class="section-title">اتركي رسالة 💬</h2>
+
+    <p class="section-text">
+        إذا عندكِ أي كلمة حابة توصليها،
+        اكتبيها هنا.
+    </p>
+
+    <textarea
+        id="whatsappMessage"
+        placeholder="اكتبي رسالتك هنا..."
+    ></textarea>
+
+    <button class="whatsapp-btn" onclick="sendWhatsApp()">
+        إرسال عبر واتساب
+    </button>
+</section>
+
+
+<footer>
+    <p>Made with care 👑</p>
+    <p>Princess Rawda</p>
+</footer>
+
+</div>
+
+
+<script>
+
+/* PASSWORD */
+
+function unlock() {
+
+    const input = document.getElementById("passwordInput");
+    const error = document.getElementById("error");
+
+    if(input.value === "456743") {
+
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+
+    } else {
+
+        error.textContent = "كلمة السر غير صحيحة، حاولي مرة ثانية.";
+
+        input.value = "";
+
+    }
+}
+
+document.getElementById("passwordInput").addEventListener("keydown", function(e) {
+    if(e.key === "Enter") {
+        unlock();
+    }
+});
+
+
+/* STARS */
+
+for(let i = 0; i < 130; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    document.getElementById("stars").appendChild(star);
+
+}
+
+
+/* COUNTDOWN TO ANNIVERSARY */
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    let target = new Date(now.getFullYear(), 11, 31, 0, 0, 0);
+
+    if(now >= target) {
+        target = new Date(now.getFullYear() + 1, 11, 31, 0, 0, 0);
+    }
+
+    const difference = target - now;
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+
+/* HEART */
+
+function heartClick() {
+
+    const message = document.getElementById("heartMessage");
+
+    message.textContent = "حب محمد ما إلو نهاية 💜";
+
+}
+
+
+/* WHATSAPP */
+
+function sendWhatsApp() {
+
+    const message = document.getElementById("whatsappMessage").value.trim();
+
+    if(message === "") {
+
+        alert("اكتبي رسالتك أولاً.");
+
+        return;
+
+    }
+
+    const phone = "962797303700";
+
+    const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
